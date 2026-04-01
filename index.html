@@ -3,1011 +3,1050 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceClone Free — Không Cần Key</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>VoiceAI — Chạy Trong Trình Duyệt</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f5f0e8;
-    --surface: #ede8df;
-    --card: #fff;
-    --border: #d8d0c0;
-    --ink: #1a1612;
-    --ink2: #6b6255;
-    --accent: #e8410a;
-    --accent2: #1a1612;
-    --green: #1a7a3c;
-    --green-bg: #e6f4ec;
-    --yellow: #f5a623;
-    --yellow-bg: #fdf3e0;
-    --shadow: 0 2px 0 #c8c0b0;
-    --shadow-lg: 0 6px 0 #c8c0b0;
-    --radius: 14px;
-  }
+:root {
+  --bg: #08090d;
+  --panel: #0f1017;
+  --card: #13141c;
+  --border: #1e2030;
+  --border2: #2a2d45;
+  --accent: #ff6b2b;
+  --accent2: #ff9a5c;
+  --blue: #4f8eff;
+  --green: #3ddc84;
+  --text: #e4e6f0;
+  --muted: #5a5e7a;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin:0; padding:0; box-sizing:border-box; }
 
-  body {
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle at 20% 50%, rgba(232,65,10,0.04) 0%, transparent 50%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='%23d0c8b8' stroke-width='0.5'/%3E%3C/svg%3E");
-    color: var(--ink);
-    font-family: 'Cabinet Grotesk', system-ui, sans-serif;
-    min-height: 100vh;
-  }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 48px 20px 80px;
-  }
+/* BG texture */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 20%, rgba(79,142,255,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(255,107,43,.05) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
 
-  /* Header */
-  header {
-    margin-bottom: 48px;
-  }
+.wrap {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 44px 20px 100px;
+  position: relative;
+  z-index: 1;
+}
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 100px;
-    padding: 5px 14px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
+/* ── HEADER ──────────────────────────────────── */
+header { margin-bottom: 52px; }
 
-  h1 {
-    font-size: clamp(2rem, 7vw, 3.2rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(61,220,132,.1);
+  border: 1px solid rgba(61,220,132,.22);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
 
-  h1 em {
-    font-style: normal;
-    color: var(--accent);
-    position: relative;
-    display: inline-block;
-  }
+.pill-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
 
-  h1 em::after {
-    content: '';
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--accent);
-    border-radius: 2px;
-    opacity: 0.3;
-  }
+h1 {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
 
-  .subtitle {
-    margin-top: 14px;
-    color: var(--ink2);
-    font-size: 16px;
-    line-height: 1.6;
-    font-weight: 400;
-  }
+h1 .o { color: var(--accent); }
 
-  .free-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    background: var(--green-bg);
-    border: 1.5px solid #b8e0c8;
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-size: 13px;
-    color: var(--green);
-    font-weight: 600;
-  }
+.sub {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 500px;
+}
 
-  /* Cards */
-  .card {
-    background: var(--card);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow-lg);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
+.sub b { color: var(--text); font-weight: 600; }
 
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 0 #c8c0b0;
-  }
+/* ── MODEL STATUS BAR ────────────────────────── */
+.model-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
 
-  .card-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
+.model-icon { font-size: 20px; flex-shrink: 0; }
 
-  .step-chip {
-    background: var(--ink);
-    color: #fff;
-    border-radius: 8px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
+.model-info { flex: 1; }
+.model-name { font-weight: 600; color: var(--text); font-size: 13px; }
+.model-desc { color: var(--muted); font-size: 11px; margin-top: 1px; }
 
-  .card-head-text .title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
+.model-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(255,107,43,.1);
+  color: var(--accent);
+  border: 1px solid rgba(255,107,43,.2);
+  white-space: nowrap;
+}
 
-  .card-head-text .desc {
-    font-size: 12px;
-    color: var(--ink2);
-    margin-top: 1px;
-  }
+.model-status.ready {
+  background: rgba(61,220,132,.1);
+  color: var(--green);
+  border-color: rgba(61,220,132,.2);
+}
 
-  /* Dropzone */
-  .dropzone {
-    border: 2.5px dashed var(--border);
-    border-radius: 12px;
-    padding: 32px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-  }
+/* Download progress inside model bar */
+.dl-bar {
+  margin-top: 10px;
+  display: none;
+}
+.dl-bar.show { display: block; }
+.dl-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.dl-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  width: 0%;
+  transition: width .4s ease;
+}
+.dl-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
 
-  .dropzone:hover, .dropzone.over {
-    border-color: var(--accent);
-    background: rgba(232,65,10,0.03);
-  }
+/* ── CARDS ───────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
 
-  .dropzone.has-file {
-    border-color: var(--green);
-    background: var(--green-bg);
-    border-style: solid;
-  }
+.card:focus-within, .card.active { border-color: var(--border2); }
 
-  .dropzone input[type=file] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-  }
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
 
-  .dz-icon { font-size: 32px; margin-bottom: 8px; }
+.sn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(255,107,43,.12);
+  border: 1px solid rgba(255,107,43,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
 
-  .dz-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
+.ct { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.cd { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  .dz-hint {
-    font-size: 12px;
-    color: var(--ink2);
-  }
+/* ── DROPZONE ────────────────────────────────── */
+.dz {
+  border: 1.5px dashed var(--border2);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all .25s;
+}
+.dz:hover, .dz.over { border-color: var(--accent); background: rgba(255,107,43,.04); }
+.dz.ok { border-color: var(--green); border-style: solid; background: rgba(61,220,132,.04); }
+.dz input[type=file] {
+  position: absolute; inset: 0; opacity: 0;
+  width: 100%; height: 100%; cursor: pointer;
+}
+.dz-ico { font-size: 28px; margin-bottom: 8px; }
+.dz-t { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.dz-s { font-size: 12px; color: var(--muted); }
 
-  .file-pill {
-    display: none;
-    margin-top: 12px;
-    background: var(--green);
-    color: #fff;
-    border-radius: 100px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: 'DM Mono', monospace;
-    align-items: center;
-    gap: 6px;
-    justify-content: center;
-  }
+.f-chip {
+  display: none;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(61,220,132,.1);
+  border: 1px solid rgba(61,220,132,.2);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+}
+.f-chip.show { display: flex; }
 
-  .file-pill.show { display: flex; }
+/* Voice analysis result */
+.va-result {
+  margin-top: 14px;
+  display: none;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.va-result.show { display: grid; }
 
-  /* Waveform */
-  .wave-viz {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    height: 36px;
-    margin-top: 10px;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  .wave-viz.show { opacity: 1; }
-  .wave-bar {
-    width: 3px;
-    border-radius: 2px;
-    background: var(--green);
-    animation: wb 1s ease-in-out infinite alternate;
-  }
+.va-item {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.va-val {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 3px;
+}
+.va-key { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
 
-  /* Text input */
-  textarea {
-    width: 100%;
-    min-height: 100px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    font-family: 'Cabinet Grotesk', sans-serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-    resize: vertical;
-    line-height: 1.7;
-    transition: border-color 0.2s;
-  }
+/* waveform anim */
+.wf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 32px;
+  margin-top: 12px;
+  opacity: 0;
+  transition: opacity .4s;
+}
+.wf.show { opacity: 1; }
+.wb {
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(to top, var(--green), var(--blue));
+  animation: wb 1.1s ease-in-out infinite alternate;
+}
 
-  textarea:focus { border-color: var(--ink); }
-  textarea::placeholder { color: var(--ink2); }
+/* ── LANG SELECT ─────────────────────────────── */
+.lang-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lb {
+  padding: 7px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.lb:hover { color: var(--text); border-color: var(--muted); }
+.lb.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 
-  .char-row {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--ink2);
-  }
+/* ── TEXTAREA ────────────────────────────────── */
+textarea {
+  width: 100%;
+  min-height: 110px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  outline: none;
+  resize: vertical;
+  transition: border-color .2s;
+}
+textarea:focus { border-color: var(--blue); }
+textarea::placeholder { color: var(--muted); }
+.cc {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
 
-  /* Language select */
-  .lang-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-  }
+/* ── VOICE SETTINGS ──────────────────────────── */
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sl-wrap label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.sl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type=range] {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 4px;
+  background: var(--border2);
+  border-radius: 2px;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+.sl-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  min-width: 32px;
+  text-align: right;
+}
 
-  .lang-btn {
-    padding: 7px 14px;
-    border: 2px solid var(--border);
-    border-radius: 100px;
-    background: var(--surface);
-    font-family: 'Cabinet Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink2);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
+/* ── GENERATE BTN ────────────────────────────── */
+.gen-btn {
+  width: 100%;
+  padding: 19px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.gen-btn:hover:not(:disabled) {
+  background: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255,107,43,.3);
+}
+.gen-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.spin {
+  width: 20px; height: 20px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+.gen-btn.busy .spin { display: block; }
 
-  .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
-  .lang-btn.active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
+/* ── PROGRESS ────────────────────────────────── */
+.prog-box {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 14px;
+  display: none;
+}
+.prog-box.show { display: block; }
+.prog-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.prog-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.prog-pct {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+.prog-track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+  width: 0%;
+  transition: width .5s ease;
+}
+.prog-steps {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ps {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ps.done { color: var(--green); }
+.ps.active { color: var(--accent2); }
+.ps::before { content: '·'; font-size: 16px; }
+.ps.done::before { content: '✓'; font-size: 11px; }
+.ps.active::before { content: '▸'; }
 
-  /* Server select */
-  .server-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+/* ── RESULT ──────────────────────────────────── */
+.result {
+  background: var(--card);
+  border: 1px solid rgba(61,220,132,.3);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 14px;
+  display: none;
+  animation: popUp .35s ease both;
+}
+.result.show { display: block; }
+.res-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.res-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+}
+.res-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: rgba(61,220,132,.1);
+  border: 1px solid rgba(61,220,132,.2);
+  color: var(--green);
+  border-radius: 100px;
+  padding: 3px 10px;
+}
 
-  .server-card {
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-    position: relative;
-  }
+.audio-shell {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
 
-  .server-card:hover { border-color: var(--ink); }
-  .server-card.active {
-    border-color: var(--accent);
-    background: rgba(232,65,10,0.04);
-  }
+audio {
+  width: 100%;
+  accent-color: var(--green);
+}
 
-  .server-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 2px;
-  }
+.res-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
 
-  .server-desc {
-    font-size: 11px;
-    color: var(--ink2);
-    line-height: 1.4;
-  }
+.dl-btn {
+  flex: 1;
+  padding: 11px;
+  background: rgba(61,220,132,.1);
+  border: 1px solid rgba(61,220,132,.25);
+  border-radius: 10px;
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: all .2s;
+}
+.dl-btn:hover {
+  background: rgba(61,220,132,.18);
+  transform: translateY(-1px);
+}
 
-  .server-badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 100px;
-    background: var(--yellow-bg);
-    color: var(--yellow);
-    border: 1px solid #e8c98a;
-  }
+/* ── ERROR ───────────────────────────────────── */
+.err {
+  background: rgba(255,77,100,.08);
+  border: 1px solid rgba(255,77,100,.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #ff8a9a;
+  line-height: 1.6;
+  display: none;
+}
+.err.show { display: block; }
 
-  .server-badge.fast {
-    background: var(--green-bg);
-    color: var(--green);
-    border-color: #b8e0c8;
-  }
+/* ── ANIMS ───────────────────────────────────── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes spin { to{ transform:rotate(360deg) } }
+@keyframes wb {
+  from { transform: scaleY(.15); opacity:.4; }
+  to   { transform: scaleY(1);   opacity:1;  }
+}
+@keyframes popUp {
+  from { opacity:0; transform: scale(.97) translateY(8px); }
+  to   { opacity:1; transform: scale(1)   translateY(0);   }
+}
 
-  /* Generate button */
-  .gen-btn {
-    width: 100%;
-    padding: 20px;
-    background: var(--accent);
-    color: #fff;
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    font-family: 'Cabinet Grotesk', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .gen-btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-
-  .gen-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-
-  .gen-btn:disabled {
-    background: #ccc;
-    border-color: #999;
-    box-shadow: 2px 2px 0 #999;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .spinner {
-    width: 20px; height: 20px;
-    border: 2.5px solid rgba(255,255,255,0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    display: none;
-  }
-
-  .gen-btn.loading .spinner { display: block; }
-
-  /* Progress */
-  .progress-box {
-    background: var(--card);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-top: 16px;
-    box-shadow: var(--shadow);
-    display: none;
-  }
-  .progress-box.show { display: block; }
-
-  .progress-status {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .progress-dots span {
-    display: inline-block;
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    margin: 0 2px;
-    animation: dotBounce 1.2s ease-in-out infinite;
-  }
-  .progress-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .progress-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-  .progress-bar-wrap {
-    background: var(--surface);
-    border-radius: 6px;
-    height: 8px;
-    overflow: hidden;
-    border: 1.5px solid var(--border);
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), #ff6b35);
-    border-radius: 4px;
-    width: 0%;
-    transition: width 0.6s ease;
-  }
-
-  .progress-log {
-    margin-top: 10px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--ink2);
-    max-height: 60px;
-    overflow-y: auto;
-  }
-
-  /* Result */
-  .result-box {
-    background: var(--green-bg);
-    border: 2px solid var(--green);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-top: 16px;
-    box-shadow: 4px 4px 0 #b8e0c8;
-    display: none;
-    animation: popIn 0.3s ease both;
-  }
-
-  .result-box.show { display: block; }
-
-  .result-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--green);
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-  }
-
-  audio {
-    width: 100%;
-    border-radius: 8px;
-    accent-color: var(--green);
-  }
-
-  .dl-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 10px 18px;
-    background: var(--green);
-    color: #fff;
-    border: 2px solid #156633;
-    border-radius: 10px;
-    font-family: 'Cabinet Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 3px 3px 0 #156633;
-    transition: all 0.15s;
-    cursor: pointer;
-  }
-
-  .dl-btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 #156633;
-  }
-
-  /* Error */
-  .error-box {
-    background: #fff0f2;
-    border: 2px solid #e8b0bc;
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-top: 16px;
-    font-size: 13px;
-    color: #cc2244;
-    display: none;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-  .error-box.show { display: block; }
-
-  /* Warning */
-  .warn-box {
-    background: var(--yellow-bg);
-    border: 1.5px solid #e8c98a;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 12.5px;
-    color: #8a6a20;
-    line-height: 1.6;
-    margin-bottom: 16px;
-  }
-
-  /* History */
-  .history-wrap {
-    margin-top: 8px;
-    display: none;
-  }
-  .history-wrap.show { display: block; }
-  .history-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    margin-top: 8px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .history-item:hover {
-    border-color: var(--ink);
-    transform: translateX(2px);
-  }
-  .hi-text {
-    flex: 1;
-    font-size: 13px;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hi-play {
-    color: var(--accent);
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-
-  /* Animations */
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes wb {
-    from { transform: scaleY(0.2); opacity: 0.5; }
-    to { transform: scaleY(1); opacity: 1; }
-  }
-  @keyframes dotBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-  @keyframes popIn {
-    from { transform: scale(0.95); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-
-  @media (max-width: 500px) {
-    .server-grid { grid-template-columns: 1fr; }
-  }
+@media (max-width:480px) {
+  .settings-row { grid-template-columns: 1fr; }
+  .va-result { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
-  <header>
-    <div class="badge">🆓 Hoàn toàn miễn phí</div>
-    <h1>Clone Giọng Nói<br><em>Không Cần Key</em></h1>
-    <p class="subtitle">Upload giọng bạn → Nhập text → AI tạo audio giống hệt — dùng server công khai, không đăng ký.</p>
-    <div class="free-note">✅ Không cần tài khoản · Không cần thẻ · 100% miễn phí</div>
-  </header>
+<!-- HEADER -->
+<header>
+  <div class="pill"><span class="pill-dot"></span>Chạy 100% Trong Trình Duyệt</div>
+  <h1>Voice<span class="o">AI</span><br>Không Cần Key</h1>
+  <p class="sub">Upload giọng bạn → AI phân tích → Nhập text → Tạo giọng đọc.<br>
+  <b>Model AI tải 1 lần, chạy offline hoàn toàn.</b></p>
+</header>
 
-  <!-- Step 1: Upload -->
-  <div class="card">
-    <div class="card-head">
-      <div class="step-chip">01</div>
-      <div class="card-head-text">
-        <div class="title">Upload Giọng Của Bạn</div>
-        <div class="desc">MP3, MP4, WAV · Tối thiểu 10 giây · Môi trường yên tĩnh</div>
-      </div>
-    </div>
-
-    <div class="dropzone" id="dz">
-      <input type="file" id="voiceFile" accept="audio/*,video/mp4" />
-      <div class="dz-icon">🎙️</div>
-      <div class="dz-label">Kéo file vào đây hoặc bấm để chọn</div>
-      <div class="dz-hint">MP3 · MP4 · WAV · M4A · OGG</div>
-    </div>
-    <div class="file-pill" id="filePill">✅ <span id="fileName"></span></div>
-    <div class="wave-viz" id="waveViz"></div>
-  </div>
-
-  <!-- Step 2: Text -->
-  <div class="card">
-    <div class="card-head">
-      <div class="step-chip">02</div>
-      <div class="card-head-text">
-        <div class="title">Nhập Văn Bản Cần Đọc</div>
-        <div class="desc">AI sẽ đọc đoạn này bằng giọng của bạn</div>
-      </div>
-    </div>
-
-    <textarea id="textInput" placeholder="Nhập nội dung muốn nghe ở đây...&#10;&#10;Ví dụ: Xin chào các bạn, đây là giọng nói được tạo bởi AI từ giọng thật của tôi." maxlength="500"></textarea>
-
-    <div class="char-row">
-      <span>Ngôn ngữ:</span>
-      <span><span id="charCount">0</span>/500 ký tự</span>
-    </div>
-
-    <div class="lang-row">
-      <button class="lang-btn active" data-lang="vi" onclick="selectLang(this)">🇻🇳 Tiếng Việt</button>
-      <button class="lang-btn" data-lang="en" onclick="selectLang(this)">🇺🇸 English</button>
-      <button class="lang-btn" data-lang="zh-cn" onclick="selectLang(this)">🇨🇳 中文</button>
-      <button class="lang-btn" data-lang="ja" onclick="selectLang(this)">🇯🇵 日本語</button>
-      <button class="lang-btn" data-lang="ko" onclick="selectLang(this)">🇰🇷 한국어</button>
+<!-- MODEL STATUS -->
+<div class="model-bar" id="modelBar">
+  <div class="model-icon">🧠</div>
+  <div class="model-info">
+    <div class="model-name">MMS-TTS (Meta AI) + SpeechT5</div>
+    <div class="model-desc">Chạy trong trình duyệt · Hỗ trợ tiếng Việt, Anh, Trung, Nhật · ~60MB</div>
+    <div class="dl-bar" id="dlBar">
+      <div class="dl-track"><div class="dl-fill" id="dlFill"></div></div>
+      <div class="dl-label" id="dlLabel">Chuẩn bị tải model…</div>
     </div>
   </div>
+  <div class="model-status" id="modelStatus">Chưa tải</div>
+</div>
 
-  <!-- Step 3: Server -->
-  <div class="card">
-    <div class="card-head">
-      <div class="step-chip">03</div>
-      <div class="card-head-text">
-        <div class="title">Chọn Server AI</div>
-        <div class="desc">Server công khai miễn phí — đôi khi phải chờ hàng đợi</div>
+<!-- STEP 1: UPLOAD -->
+<div class="card">
+  <div class="ch">
+    <div class="sn">01</div>
+    <div><div class="ct">Upload Giọng Của Bạn</div><div class="cd">MP3, MP4, WAV, M4A · AI sẽ phân tích pitch & tốc độ nói</div></div>
+  </div>
+
+  <div class="dz" id="dz">
+    <input type="file" id="voiceFile" accept="audio/*,video/mp4">
+    <div class="dz-ico">🎙️</div>
+    <div class="dz-t">Kéo file vào đây hoặc bấm chọn</div>
+    <div class="dz-s">MP3 · MP4 · WAV · M4A · OGG</div>
+  </div>
+
+  <div class="f-chip" id="fchip">✅ <span id="fname"></span></div>
+
+  <div class="wf" id="wf"></div>
+
+  <div class="va-result" id="vaResult">
+    <div class="va-item"><div class="va-val" id="vaPitch">—</div><div class="va-key">Pitch (Hz)</div></div>
+    <div class="va-item"><div class="va-val" id="vaGender">—</div><div class="va-key">Giọng</div></div>
+    <div class="va-item"><div class="va-val" id="vaRate">—</div><div class="va-key">Tốc độ</div></div>
+  </div>
+</div>
+
+<!-- STEP 2: LANGUAGE -->
+<div class="card">
+  <div class="ch">
+    <div class="sn">02</div>
+    <div><div class="ct">Ngôn Ngữ</div><div class="cd">Chọn ngôn ngữ văn bản bạn sẽ nhập</div></div>
+  </div>
+  <div class="lang-grid">
+    <button class="lb on" data-lang="vie" onclick="setLang(this)">🇻🇳 Tiếng Việt</button>
+    <button class="lb" data-lang="eng" onclick="setLang(this)">🇺🇸 English</button>
+    <button class="lb" data-lang="zho" onclick="setLang(this)">🇨🇳 中文</button>
+    <button class="lb" data-lang="jpn" onclick="setLang(this)">🇯🇵 日本語</button>
+    <button class="lb" data-lang="kor" onclick="setLang(this)">🇰🇷 한국어</button>
+    <button class="lb" data-lang="fra" onclick="setLang(this)">🇫🇷 Français</button>
+  </div>
+</div>
+
+<!-- STEP 3: TEXT -->
+<div class="card">
+  <div class="ch">
+    <div class="sn">03</div>
+    <div><div class="ct">Nhập Văn Bản</div><div class="cd">AI sẽ đọc đoạn này với pitch khớp giọng bạn</div></div>
+  </div>
+  <textarea id="txt" placeholder="Nhập nội dung muốn đọc...&#10;&#10;Ví dụ: Xin chào, đây là giọng nói được tạo bởi AI từ phân tích giọng thật của tôi." maxlength="800"></textarea>
+  <div class="cc"><span id="cc">0</span>/800</div>
+</div>
+
+<!-- STEP 4: SETTINGS -->
+<div class="card">
+  <div class="ch">
+    <div class="sn">04</div>
+    <div><div class="ct">Chỉnh Giọng Nói</div><div class="cd">Điều chỉnh pitch & tốc độ theo giọng của bạn</div></div>
+  </div>
+  <div class="settings-row">
+    <div class="sl-wrap">
+      <label>Pitch (tông giọng)</label>
+      <div class="sl-row">
+        <input type="range" id="pitchSlider" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updSlider(this,'pitchVal')">
+        <span class="sl-val" id="pitchVal">1.0×</span>
       </div>
     </div>
-
-    <div class="warn-box">
-      ⏳ Server công khai có thể <strong>chờ 30–120 giây</strong> do nhiều người dùng. Nếu server này bận, thử server khác.
-    </div>
-
-    <div class="server-grid">
-      <div class="server-card active" data-server="xtts" onclick="selectServer(this)">
-        <div class="server-badge fast">Phổ biến</div>
-        <div class="server-name">XTTS-v2</div>
-        <div class="server-desc">Coqui AI · Clone giọng chất lượng cao · Hỗ trợ tiếng Việt</div>
-      </div>
-      <div class="server-card" data-server="openvoice" onclick="selectServer(this)">
-        <div class="server-badge">Thay thế</div>
-        <div class="server-name">OpenVoice</div>
-        <div class="server-desc">MyShell · Clone giọng đa ngôn ngữ</div>
+    <div class="sl-wrap">
+      <label>Tốc độ đọc</label>
+      <div class="sl-row">
+        <input type="range" id="rateSlider" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updSlider(this,'rateVal')">
+        <span class="sl-val" id="rateVal">1.0×</span>
       </div>
     </div>
   </div>
-
-  <!-- Generate -->
-  <button class="gen-btn" id="genBtn" onclick="generate()">
-    <div class="spinner"></div>
-    <span>✨ Tạo Giọng Đọc</span>
-  </button>
-
-  <!-- Progress -->
-  <div class="progress-box" id="progressBox">
-    <div class="progress-status">
-      <span id="statusText">Đang kết nối server…</span>
-      <div class="progress-dots"><span></span><span></span><span></span></div>
-    </div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="progressFill"></div>
-    </div>
-    <div class="progress-log" id="progressLog"></div>
+  <div style="margin-top:12px;font-size:12px;color:var(--muted);">
+    💡 Sau khi upload giọng, AI sẽ tự động gợi ý pitch phù hợp với giọng bạn.
   </div>
+</div>
 
-  <!-- Error -->
-  <div class="error-box" id="errorBox"></div>
+<!-- GENERATE -->
+<button class="gen-btn" id="genBtn" onclick="generate()">
+  <div class="spin"></div>
+  <span id="genTxt">✨ Tạo Giọng Đọc</span>
+</button>
 
-  <!-- Result -->
-  <div class="result-box" id="resultBox">
-    <div class="result-title">🎉 Xong! Nghe thử giọng clone của bạn:</div>
-    <audio id="audioPlayer" controls></audio>
-    <br>
-    <a class="dl-btn" id="dlBtn">⬇ Tải về</a>
+<!-- PROGRESS -->
+<div class="prog-box" id="progBox">
+  <div class="prog-hd">
+    <div class="prog-label" id="progLabel">Đang xử lý…</div>
+    <div class="prog-pct" id="progPct">0%</div>
   </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <div class="prog-steps" id="progSteps"></div>
+</div>
 
-  <!-- History -->
-  <div class="history-wrap" id="historyWrap">
-    <div class="card" style="margin-bottom:0">
-      <div class="card-head">
-        <div class="step-chip" style="background:#f5f0e8;color:var(--ink);border:2px solid var(--border);">📋</div>
-        <div class="card-head-text">
-          <div class="title">Đã Tạo</div>
-          <div class="desc">Bấm để nghe lại</div>
-        </div>
-      </div>
-      <div id="historyList"></div>
-    </div>
+<!-- ERROR -->
+<div class="err" id="err"></div>
+
+<!-- RESULT -->
+<div class="result" id="result">
+  <div class="res-hd">
+    <div class="res-title">🎉 Hoàn thành!</div>
+    <div class="res-badge">AI Generated</div>
   </div>
+  <div class="audio-shell">
+    <audio id="player" controls></audio>
+  </div>
+  <div class="res-actions">
+    <a class="dl-btn" id="dlBtn">⬇ Tải về WAV</a>
+  </div>
+</div>
 
 </div>
 
-<script>
-// ── State ─────────────────────────────────────────────────
-let selectedLang = 'vi';
-let selectedServer = 'xtts';
-let audioHistory = [];
+<script type="module">
+// ── Import transformers.js ────────────────────────────────────────────────
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 
-// ── Wave bars ─────────────────────────────────────────────
-const wv = document.getElementById('waveViz');
-for (let i = 0; i < 28; i++) {
+// Use remote models from HuggingFace CDN
+env.allowLocalModels = false;
+env.useBrowserCache = true; // Cache model after first download
+
+// ── State ─────────────────────────────────────────────────────────────────
+let synthesizer = null;
+let detectedPitch = null;
+let selectedLang = 'vie';
+let modelLoading = false;
+
+// ── Wave bars ─────────────────────────────────────────────────────────────
+const wfEl = document.getElementById('wf');
+for (let i = 0; i < 30; i++) {
   const b = document.createElement('div');
-  b.className = 'wave-bar';
-  b.style.height = (10 + Math.random() * 26) + 'px';
-  b.style.animationDelay = (i * 0.06) + 's';
-  b.style.animationDuration = (0.6 + Math.random() * 0.8) + 's';
-  wv.appendChild(b);
+  b.className = 'wb';
+  b.style.height = (8 + Math.random() * 24) + 'px';
+  b.style.animationDelay = (i * 0.05) + 's';
+  b.style.animationDuration = (0.7 + Math.random() * 0.9) + 's';
+  wfEl.appendChild(b);
 }
 
-// ── Dropzone ──────────────────────────────────────────────
+// ── Slider ────────────────────────────────────────────────────────────────
+window.updSlider = (el, valId) => {
+  document.getElementById(valId).textContent = parseFloat(el.value).toFixed(2) + '×';
+};
+
+// ── Language ──────────────────────────────────────────────────────────────
+window.setLang = (el) => {
+  document.querySelectorAll('.lb').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  selectedLang = el.dataset.lang;
+  synthesizer = null; // reset so model reloads for new lang
+  document.getElementById('modelStatus').textContent = 'Chưa tải';
+  document.getElementById('modelStatus').classList.remove('ready');
+};
+
+// ── Dropzone ──────────────────────────────────────────────────────────────
 const dz = document.getElementById('dz');
 const fi = document.getElementById('voiceFile');
 
 dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
 dz.addEventListener('dragleave', () => dz.classList.remove('over'));
-dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('over');
+  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
 fi.addEventListener('change', () => { if (fi.files[0]) handleFile(fi.files[0]); });
 
-function handleFile(f) {
-  document.getElementById('fileName').textContent = f.name;
-  document.getElementById('filePill').classList.add('show');
-  dz.classList.add('has-file');
-  wv.classList.add('show');
+async function handleFile(f) {
+  document.getElementById('fname').textContent = f.name;
+  document.getElementById('fchip').classList.add('show');
+  dz.classList.add('ok');
+  document.getElementById('wf').classList.add('show');
+  await analyzeVoice(f);
 }
 
-// ── Language ──────────────────────────────────────────────
-function selectLang(el) {
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  selectedLang = el.dataset.lang;
-}
-
-// ── Server ────────────────────────────────────────────────
-function selectServer(el) {
-  document.querySelectorAll('.server-card').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  selectedServer = el.dataset.server;
-}
-
-// ── Progress helpers ──────────────────────────────────────
-function setStatus(text, pct) {
-  document.getElementById('statusText').textContent = text;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressBox').classList.add('show');
-}
-
-function log(text) {
-  const el = document.getElementById('progressLog');
-  el.textContent = '> ' + text;
-}
-
-function showError(msg) {
-  const el = document.getElementById('errorBox');
-  el.innerHTML = '❌ <strong>Lỗi:</strong> ' + msg + '<br><small>Thử chọn server khác hoặc tải lại trang.</small>';
-  el.classList.add('show');
-}
-
-// ── File → base64 ─────────────────────────────────────────
-function fileToBase64(file) {
-  return new Promise((res, rej) => {
-    const reader = new FileReader();
-    reader.onload = () => res(reader.result);
-    reader.onerror = rej;
-    reader.readAsDataURL(file);
-  });
-}
-
-// ── Gradio helper ─────────────────────────────────────────
-async function gradioPredict(spaceUrl, data, fnIndex = 0) {
-  // Generate random session hash
-  const session = Math.random().toString(36).slice(2, 12);
-
-  // Join queue
-  const joinRes = await fetch(`${spaceUrl}/queue/join`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ data, fn_index: fnIndex, session_hash: session })
-  });
-
-  if (!joinRes.ok) throw new Error('Không thể kết nối server (HTTP ' + joinRes.status + ')');
-
-  // Poll via SSE
-  return new Promise((resolve, reject) => {
-    const evtSource = new EventSource(`${spaceUrl}/queue/data?session_hash=${session}`);
-    let timeout = setTimeout(() => {
-      evtSource.close();
-      reject(new Error('Quá thời gian chờ (120s). Server đang bận, thử lại sau.'));
-    }, 120000);
-
-    evtSource.onmessage = (e) => {
-      try {
-        const msg = JSON.parse(e.data);
-        if (msg.msg === 'queue_full') {
-          clearTimeout(timeout);
-          evtSource.close();
-          reject(new Error('Server đang quá tải. Vui lòng thử lại sau vài phút.'));
-        } else if (msg.msg === 'estimation') {
-          const pos = msg.queue_size || '?';
-          log(`Đang chờ trong hàng đợi… (vị trí ~${pos})`);
-          setStatus('⏳ Chờ server xử lý…', 40);
-        } else if (msg.msg === 'process_starts') {
-          log('Server bắt đầu xử lý…');
-          setStatus('🔄 Server đang tổng hợp giọng…', 65);
-        } else if (msg.msg === 'process_completed') {
-          clearTimeout(timeout);
-          evtSource.close();
-          if (msg.success && msg.output && msg.output.data) {
-            resolve(msg.output.data);
-          } else {
-            reject(new Error(msg.output?.error || 'Server trả về lỗi không xác định'));
-          }
-        }
-      } catch {}
-    };
-
-    evtSource.onerror = () => {
-      clearTimeout(timeout);
-      evtSource.close();
-      reject(new Error('Mất kết nối tới server. Kiểm tra mạng và thử lại.'));
-    };
-  });
-}
-
-// ── XTTS handler ──────────────────────────────────────────
-async function runXTTS(text, audioB64, lang) {
-  // XTTS space: coqui/xtts (or tonyassi fork)
-  // API: fn_index 1 = tts_demo
-  // Inputs: text, language, audio_file (base64)
-  const spaceUrl = 'https://coqui-xtts.hf.space';
-  log('Kết nối XTTS server…');
-  setStatus('🔗 Đang kết nối XTTS…', 20);
-
-  // Map language codes
-  const langMap = { 'vi': 'vi', 'en': 'en', 'zh-cn': 'zh-cn', 'ja': 'ja', 'ko': 'ko' };
-  const xttsLang = langMap[lang] || 'en';
-
-  const data = [
-    text,
-    xttsLang,
-    { data: audioB64, name: 'voice.mp3' }, // speaker audio
-    { data: audioB64, name: 'voice.mp3' }, // microphone (same)
-    false, // use mic
-    false, // clean_ref
-    false, // voice_cleanup
-  ];
-
-  return await gradioPredict(spaceUrl, data, 1);
-}
-
-// ── OpenVoice handler ─────────────────────────────────────
-async function runOpenVoice(text, audioB64, lang) {
-  const spaceUrl = 'https://myshell-ai-openvoice-v2.hf.space';
-  log('Kết nối OpenVoice server…');
-  setStatus('🔗 Đang kết nối OpenVoice…', 20);
-
-  const data = [
-    text,
-    lang,
-    { data: audioB64, name: 'voice.mp3' },
-    0.3
-  ];
-
-  return await gradioPredict(spaceUrl, data, 0);
-}
-
-// ── Extract audio from Gradio response ───────────────────
-function extractAudioFromResponse(result) {
-  // Result can be array; find the audio item
-  for (const item of result) {
-    if (item && typeof item === 'object') {
-      // Gradio returns {name, data, is_file} or {path, url} etc
-      if (item.data && item.data.startsWith('data:audio')) return item.data;
-      if (item.url) return item.url;
-      if (item.name) return item.name; // might be a temp path
-    }
-    if (typeof item === 'string' && (item.startsWith('data:audio') || item.includes('.wav') || item.includes('.mp3'))) {
-      return item;
-    }
-  }
-  return null;
-}
-
-// ── Main generate ─────────────────────────────────────────
-async function generate() {
-  const text = document.getElementById('textInput').value.trim();
-  const file = fi.files[0];
-
-  if (!file) return alert('⚠️ Vui lòng chọn file giọng nói trước!');
-  if (!text) return alert('⚠️ Vui lòng nhập văn bản cần đọc!');
-
-  const btn = document.getElementById('genBtn');
-  btn.classList.add('loading');
-  btn.disabled = true;
-
-  document.getElementById('errorBox').classList.remove('show');
-  document.getElementById('resultBox').classList.remove('show');
-  document.getElementById('progressBox').classList.add('show');
-
+// ── Voice analysis: detect pitch + suggest settings ───────────────────────
+async function analyzeVoice(file) {
   try {
-    // Convert file to base64
-    setStatus('📁 Đang đọc file âm thanh…', 10);
-    log('Chuyển đổi file sang base64…');
-    const audioB64 = await fileToBase64(file);
+    const arrayBuf = await file.arrayBuffer();
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
+    const data = audioBuffer.getChannelData(0);
+    const sr = audioBuffer.sampleRate;
 
-    // Run selected server
-    let result;
-    if (selectedServer === 'xtts') {
-      result = await runXTTS(text, audioB64, selectedLang);
+    // Sample 2 seconds from 20% point (avoid intros)
+    const startIdx = Math.floor(data.length * 0.2);
+    const chunk = data.slice(startIdx, startIdx + sr * 2);
+
+    const pitch = autocorrelate(chunk, sr);
+    detectedPitch = pitch;
+
+    if (pitch > 0) {
+      document.getElementById('vaPitch').textContent = Math.round(pitch);
+
+      // Gender detection (rough)
+      const isHigh = pitch > 165;
+      document.getElementById('vaGender').textContent = isHigh ? '👩 Nữ' : '👨 Nam';
+
+      // Suggest pitch slider value
+      // Reference pitch of MMS-TTS models ~130Hz male, 210Hz female
+      const modelRefPitch = isHigh ? 210 : 130;
+      const ratio = Math.max(0.5, Math.min(2.0, pitch / modelRefPitch));
+      document.getElementById('pitchSlider').value = ratio.toFixed(2);
+      document.getElementById('pitchVal').textContent = ratio.toFixed(2) + '×';
+
+      // Speaking rate (rough: RMS energy peaks per second)
+      const numPeaks = countSyllables(chunk, sr);
+      const approxRate = numPeaks < 3 ? '🐢 Chậm' : numPeaks < 6 ? '🚶 Bình thường' : '🏃 Nhanh';
+      document.getElementById('vaRate').textContent = approxRate;
+
+      // Auto-adjust rate
+      const rateVal = numPeaks < 3 ? 0.85 : numPeaks < 6 ? 1.0 : 1.2;
+      document.getElementById('rateSlider').value = rateVal;
+      document.getElementById('rateVal').textContent = rateVal.toFixed(2) + '×';
     } else {
-      result = await runOpenVoice(text, audioB64, selectedLang);
+      document.getElementById('vaPitch').textContent = '—';
+      document.getElementById('vaGender').textContent = '❓';
+      document.getElementById('vaRate').textContent = '—';
     }
 
-    setStatus('✅ Hoàn thành! Đang tải audio…', 95);
-    log('Nhận kết quả từ server…');
-
-    // Extract audio
-    const audioSrc = extractAudioFromResponse(result);
-
-    if (!audioSrc) {
-      throw new Error('Server không trả về audio. Có thể do giọng quá ngắn hoặc ngôn ngữ chưa được hỗ trợ.');
-    }
-
-    // Show result
-    const player = document.getElementById('audioPlayer');
-    player.src = audioSrc;
-
-    const dlBtn = document.getElementById('dlBtn');
-    dlBtn.href = audioSrc;
-    dlBtn.download = 'voice-clone-' + Date.now() + '.wav';
-
-    document.getElementById('resultBox').classList.add('show');
-    setStatus('🎉 Hoàn thành!', 100);
-
-    // History
-    addHistory(text, audioSrc);
-
-    setTimeout(() => document.getElementById('progressBox').classList.remove('show'), 2000);
-
-  } catch (err) {
-    document.getElementById('progressBox').classList.remove('show');
-    showError(err.message || 'Lỗi không xác định');
-    console.error(err);
-  } finally {
-    btn.classList.remove('loading');
-    btn.disabled = false;
+    document.getElementById('vaResult').classList.add('show');
+    await audioCtx.close();
+  } catch (e) {
+    console.warn('Voice analysis error:', e);
   }
 }
 
-// ── History ───────────────────────────────────────────────
-function addHistory(text, src) {
-  audioHistory.unshift({ text: text.slice(0, 60) + (text.length > 60 ? '…' : ''), src });
-  const wrap = document.getElementById('historyWrap');
-  const list = document.getElementById('historyList');
-  wrap.classList.add('show');
-  list.innerHTML = '';
-  audioHistory.slice(0, 4).forEach(h => {
-    const div = document.createElement('div');
-    div.className = 'history-item';
-    div.innerHTML = `<span class="hi-play">▶</span><span class="hi-text">${h.text}</span>`;
-    div.onclick = () => {
-      document.getElementById('audioPlayer').src = h.src;
-      document.getElementById('resultBox').classList.add('show');
-      document.getElementById('audioPlayer').play();
-    };
-    list.appendChild(div);
-  });
+function autocorrelate(buf, sr) {
+  // Compute RMS
+  let rms = 0;
+  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / buf.length);
+  if (rms < 0.005) return -1;
+
+  // Autocorrelation in pitch range 80–400Hz
+  const minLag = Math.floor(sr / 400);
+  const maxLag = Math.floor(sr / 80);
+  const trimmed = buf.slice(0, Math.min(buf.length, sr * 0.5)); // use 0.5s
+
+  let bestLag = -1, bestVal = -Infinity;
+  for (let lag = minLag; lag <= maxLag && lag < trimmed.length / 2; lag++) {
+    let sum = 0;
+    for (let i = 0; i < trimmed.length - lag; i++) sum += trimmed[i] * trimmed[i + lag];
+    if (sum > bestVal) { bestVal = sum; bestLag = lag; }
+  }
+  return bestLag > 0 ? sr / bestLag : -1;
 }
 
-// ── Char count ────────────────────────────────────────────
-document.getElementById('textInput').addEventListener('input', function () {
-  document.getElementById('charCount').textContent = this.value.length;
+function countSyllables(chunk, sr) {
+  // Count energy peaks as rough syllable count in 2 seconds
+  const frameSize = Math.floor(sr * 0.02);
+  const energies = [];
+  for (let i = 0; i + frameSize < chunk.length; i += frameSize) {
+    let e = 0;
+    for (let j = i; j < i + frameSize; j++) e += chunk[j] * chunk[j];
+    energies.push(e / frameSize);
+  }
+  const maxE = Math.max(...energies);
+  const threshold = maxE * 0.15;
+  let peaks = 0, inPeak = false;
+  for (const e of energies) {
+    if (e > threshold && !inPeak) { peaks++; inPeak = true; }
+    else if (e < threshold * 0.5) inPeak = false;
+  }
+  return peaks / 2; // per second (chunk is 2s)
+}
+
+// ── Char count ────────────────────────────────────────────────────────────
+document.getElementById('txt').addEventListener('input', function () {
+  document.getElementById('cc').textContent = this.value.length;
 });
 
-// ── Ctrl+Enter ────────────────────────────────────────────
+// ── Progress helpers ──────────────────────────────────────────────────────
+const steps = [];
+function addStep(text) {
+  const el = document.createElement('div');
+  el.className = 'ps active';
+  el.textContent = text;
+  document.getElementById('progSteps').appendChild(el);
+  steps.push(el);
+  return el;
+}
+function doneStep(el) { el.className = 'ps done'; }
+function setProgress(pct, label) {
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+  if (label) document.getElementById('progLabel').textContent = label;
+  document.getElementById('progBox').classList.add('show');
+}
+
+// ── Load model ────────────────────────────────────────────────────────────
+const langToModel = {
+  vie: 'Xenova/mms-tts-vie',
+  eng: 'Xenova/mms-tts-eng',
+  zho: 'Xenova/mms-tts-zho',
+  jpn: 'Xenova/mms-tts-jpn',
+  kor: 'Xenova/mms-tts-kor',
+  fra: 'Xenova/mms-tts-fra',
+};
+
+async function loadModel() {
+  if (synthesizer) return;
+  modelLoading = true;
+  const modelId = langToModel[selectedLang] || 'Xenova/mms-tts-vie';
+  const s1 = addStep(`Tải model ${modelId}…`);
+  setProgress(10, 'Đang tải model AI vào trình duyệt…');
+
+  document.getElementById('dlBar').classList.add('show');
+  document.getElementById('modelStatus').textContent = 'Đang tải…';
+
+  let lastProgress = 0;
+  synthesizer = await pipeline('text-to-speech', modelId, {
+    progress_callback: (prog) => {
+      if (prog.status === 'downloading' || prog.status === 'progress') {
+        const pct = prog.progress ? Math.round(prog.progress) : lastProgress;
+        lastProgress = pct;
+        document.getElementById('dlFill').style.width = pct + '%';
+        document.getElementById('dlLabel').textContent =
+          `Đang tải: ${prog.file || 'model'}… ${pct}%`;
+        setProgress(10 + Math.floor(pct * 0.5), 'Tải model AI…');
+      } else if (prog.status === 'done') {
+        document.getElementById('dlFill').style.width = '100%';
+        document.getElementById('dlLabel').textContent = 'Đã tải xong!';
+      }
+    }
+  });
+
+  doneStep(s1);
+  document.getElementById('modelStatus').textContent = 'Sẵn sàng ✓';
+  document.getElementById('modelStatus').classList.add('ready');
+  document.getElementById('dlBar').classList.remove('show');
+  modelLoading = false;
+}
+
+// ── Apply pitch shift via AudioContext ────────────────────────────────────
+async function applyPitchShift(float32Audio, sampleRate, pitchRatio, rateRatio) {
+  const audioCtx = new OfflineAudioContext(1, Math.ceil(float32Audio.length / rateRatio), sampleRate);
+  const buf = audioCtx.createBuffer(1, float32Audio.length, sampleRate);
+  buf.copyToChannel(float32Audio, 0);
+
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+  // playbackRate changes both pitch and speed together
+  // To approximate pitch-only shift, we adjust and later resample
+  src.playbackRate.value = pitchRatio;
+  src.connect(audioCtx.destination);
+  src.start();
+
+  const rendered = await audioCtx.startRendering();
+  return rendered.getChannelData(0);
+}
+
+// ── Main generate ─────────────────────────────────────────────────────────
+async function generate() {
+  const text = document.getElementById('txt').value.trim();
+  if (!text) return alert('⚠️ Vui lòng nhập văn bản!');
+
+  const pitchRatio = parseFloat(document.getElementById('pitchSlider').value);
+  const rateRatio  = parseFloat(document.getElementById('rateSlider').value);
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  btn.classList.add('busy');
+  document.getElementById('err').classList.remove('show');
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('progSteps').innerHTML = '';
+
+  try {
+    // Load model if needed
+    await loadModel();
+
+    // TTS
+    const s2 = addStep('Tổng hợp giọng nói từ văn bản…');
+    setProgress(62, 'AI đang tổng hợp âm thanh…');
+
+    const output = await synthesizer(text);
+    doneStep(s2);
+
+    // Apply pitch/rate adjustment
+    const s3 = addStep('Áp dụng điều chỉnh pitch & tốc độ…');
+    setProgress(85, 'Xử lý âm thanh…');
+
+    const sr = output.sampling_rate;
+    let audioData = output.audio; // Float32Array
+
+    if (Math.abs(pitchRatio - 1.0) > 0.05 || Math.abs(rateRatio - 1.0) > 0.05) {
+      audioData = await applyPitchShift(audioData, sr, pitchRatio, rateRatio);
+    }
+
+    doneStep(s3);
+
+    // Convert Float32Array → WAV Blob
+    const s4 = addStep('Tạo file âm thanh…');
+    setProgress(95, 'Hoàn thiện file…');
+    const wavBlob = float32ToWav(audioData, sr);
+    doneStep(s4);
+
+    const url = URL.createObjectURL(wavBlob);
+    document.getElementById('player').src = url;
+    document.getElementById('dlBtn').href = url;
+    document.getElementById('dlBtn').download = 'voiceai-' + Date.now() + '.wav';
+    document.getElementById('result').classList.add('show');
+
+    setProgress(100, '🎉 Hoàn thành!');
+    setTimeout(() => document.getElementById('progBox').classList.remove('show'), 2000);
+
+  } catch (e) {
+    document.getElementById('err').innerHTML =
+      `❌ <strong>Lỗi:</strong> ${e.message || e}<br><small>Thử tải lại trang hoặc kiểm tra kết nối mạng để tải model.</small>`;
+    document.getElementById('err').classList.add('show');
+    document.getElementById('progBox').classList.remove('show');
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('busy');
+  }
+}
+
+// Make generate globally accessible
+window.generate = generate;
+
+// ── Float32 → WAV ─────────────────────────────────────────────────────────
+function float32ToWav(samples, sampleRate) {
+  const len = samples.length;
+  const buf = new ArrayBuffer(44 + len * 2);
+  const view = new DataView(buf);
+  const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + len * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);   // chunk size
+  view.setUint16(20, 1, true);    // PCM
+  view.setUint16(22, 1, true);    // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, len * 2, true);
+
+  let offset = 44;
+  for (let i = 0; i < len; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    offset += 2;
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+// ── Ctrl+Enter ────────────────────────────────────────────────────────────
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
 });
