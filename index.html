@@ -3,359 +3,372 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceClone — Nhân Bản Giọng Nói</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<title>VoiceClone Free — Không Cần Key</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --card: #16161f;
-    --border: #2a2a3a;
-    --accent: #c8f04a;
-    --accent2: #7b5cfa;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
-    --danger: #ff4d6d;
-    --success: #4dffa6;
+    --bg: #f5f0e8;
+    --surface: #ede8df;
+    --card: #fff;
+    --border: #d8d0c0;
+    --ink: #1a1612;
+    --ink2: #6b6255;
+    --accent: #e8410a;
+    --accent2: #1a1612;
+    --green: #1a7a3c;
+    --green-bg: #e6f4ec;
+    --yellow: #f5a623;
+    --yellow-bg: #fdf3e0;
+    --shadow: 0 2px 0 #c8c0b0;
+    --shadow-lg: 0 6px 0 #c8c0b0;
+    --radius: 14px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     background: var(--bg);
-    color: var(--text);
-    font-family: 'Syne', sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(232,65,10,0.04) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='%23d0c8b8' stroke-width='0.5'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: 'Cabinet Grotesk', system-ui, sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Ambient background */
-  body::before {
-    content: '';
-    position: fixed;
-    top: -30%;
-    left: -20%;
-    width: 60%;
-    height: 60%;
-    background: radial-gradient(ellipse, rgba(123,92,250,0.12) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  body::after {
-    content: '';
-    position: fixed;
-    bottom: -20%;
-    right: -10%;
-    width: 50%;
-    height: 50%;
-    background: radial-gradient(ellipse, rgba(200,240,74,0.07) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
   }
 
   .container {
-    max-width: 780px;
+    max-width: 680px;
     margin: 0 auto;
-    padding: 40px 24px 80px;
-    position: relative;
-    z-index: 1;
+    padding: 48px 20px 80px;
   }
 
   /* Header */
   header {
-    text-align: center;
-    margin-bottom: 56px;
-    animation: fadeDown 0.7s ease both;
+    margin-bottom: 48px;
   }
 
-  .logo-badge {
+  .badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(200,240,74,0.1);
-    border: 1px solid rgba(200,240,74,0.25);
-    border-radius: 100px;
-    padding: 6px 16px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .logo-badge .dot {
-    width: 6px; height: 6px;
+    gap: 6px;
     background: var(--accent);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
+    color: #fff;
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
   }
 
   h1 {
-    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-size: clamp(2rem, 7vw, 3.2rem);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.05;
     letter-spacing: -0.03em;
+    color: var(--ink);
   }
 
-  h1 span {
+  h1 em {
+    font-style: normal;
     color: var(--accent);
     position: relative;
+    display: inline-block;
+  }
+
+  h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.3;
   }
 
   .subtitle {
     margin-top: 14px;
-    color: var(--muted);
-    font-size: 15px;
-    font-weight: 400;
+    color: var(--ink2);
+    font-size: 16px;
     line-height: 1.6;
+    font-weight: 400;
   }
 
-  /* Steps */
-  .steps-grid {
-    display: grid;
-    gap: 16px;
-    animation: fadeUp 0.7s 0.1s ease both;
+  .free-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    background: var(--green-bg);
+    border: 1.5px solid #b8e0c8;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
   }
 
+  /* Cards */
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.15s, box-shadow 0.15s;
   }
 
-  .card:hover { border-color: rgba(123,92,250,0.4); }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #c8c0b0;
+  }
 
-  .card.active { border-color: var(--accent2); }
-
-  .card-header {
+  .card-head {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .step-num {
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    background: rgba(123,92,250,0.15);
-    border: 1px solid rgba(123,92,250,0.3);
+  .step-chip {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Space Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 13px;
-    color: var(--accent2);
-    font-weight: 700;
+    font-weight: 500;
     flex-shrink: 0;
   }
 
-  .card-title {
+  .card-head-text .title {
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--ink);
     letter-spacing: -0.01em;
   }
 
-  .card-desc {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  /* API Key input */
-  .input-wrap {
-    position: relative;
-  }
-
-  .input-wrap input,
-  .input-wrap textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 18px;
-    color: var(--text);
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-    resize: none;
-  }
-
-  .input-wrap input:focus,
-  .input-wrap textarea:focus {
-    border-color: var(--accent2);
-    background: rgba(123,92,250,0.05);
-  }
-
-  .input-wrap input::placeholder,
-  .input-wrap textarea::placeholder {
-    color: var(--muted);
-  }
-
-  .input-wrap .eye-btn {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px;
-    transition: color 0.2s;
-  }
-
-  .input-wrap .eye-btn:hover { color: var(--text); }
-
-  .api-hint {
-    margin-top: 10px;
+  .card-head-text .desc {
     font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    color: var(--ink2);
+    margin-top: 1px;
   }
 
-  .api-hint a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .api-hint a:hover { text-decoration: underline; }
-
-  /* Drop zone */
+  /* Dropzone */
   .dropzone {
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    padding: 36px 24px;
+    border: 2.5px dashed var(--border);
+    border-radius: 12px;
+    padding: 32px 20px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.2s;
     position: relative;
-    overflow: hidden;
   }
 
-  .dropzone:hover, .dropzone.dragover {
+  .dropzone:hover, .dropzone.over {
     border-color: var(--accent);
-    background: rgba(200,240,74,0.04);
+    background: rgba(232,65,10,0.03);
   }
 
   .dropzone.has-file {
-    border-color: var(--success);
-    background: rgba(77,255,166,0.04);
+    border-color: var(--green);
+    background: var(--green-bg);
+    border-style: solid;
   }
 
   .dropzone input[type=file] {
     position: absolute;
     inset: 0;
     opacity: 0;
-    cursor: pointer;
     width: 100%;
     height: 100%;
+    cursor: pointer;
   }
 
-  .dz-icon {
-    font-size: 36px;
-    margin-bottom: 10px;
-    display: block;
-  }
+  .dz-icon { font-size: 32px; margin-bottom: 8px; }
 
-  .dz-text {
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  .dz-text strong {
-    color: var(--text);
-    display: block;
+  .dz-label {
     font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
     margin-bottom: 4px;
   }
 
-  .file-info {
-    margin-top: 14px;
-    background: rgba(77,255,166,0.08);
-    border: 1px solid rgba(77,255,166,0.2);
-    border-radius: 10px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Space Mono', monospace;
+  .dz-hint {
     font-size: 12px;
-    color: var(--success);
-    display: none;
+    color: var(--ink2);
   }
 
-  .file-info.show { display: flex; }
+  .file-pill {
+    display: none;
+    margin-top: 12px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+  }
 
-  /* Waveform visual */
-  .waveform {
+  .file-pill.show { display: flex; }
+
+  /* Waveform */
+  .wave-viz {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    height: 40px;
-    margin-top: 12px;
+    gap: 2px;
+    height: 36px;
+    margin-top: 10px;
     opacity: 0;
     transition: opacity 0.4s;
   }
-
-  .waveform.show { opacity: 1; }
-
+  .wave-viz.show { opacity: 1; }
   .wave-bar {
     width: 3px;
     border-radius: 2px;
-    background: var(--success);
-    animation: waveBounce 1.2s ease-in-out infinite;
+    background: var(--green);
+    animation: wb 1s ease-in-out infinite alternate;
   }
 
-  /* Textarea */
-  .text-area-wrap textarea {
-    min-height: 120px;
-    line-height: 1.7;
-    font-family: 'Syne', sans-serif;
+  /* Text input */
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'Cabinet Grotesk', sans-serif;
     font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    resize: vertical;
+    line-height: 1.7;
+    transition: border-color 0.2s;
   }
 
-  .char-count {
-    text-align: right;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 8px;
-  }
+  textarea:focus { border-color: var(--ink); }
+  textarea::placeholder { color: var(--ink2); }
 
-  /* Voice name */
-  .voice-name-row {
+  .char-row {
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink2);
   }
 
-  .voice-name-row .input-wrap { flex: 1; }
+  /* Language select */
+  .lang-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .lang-btn {
+    padding: 7px 14px;
+    border: 2px solid var(--border);
+    border-radius: 100px;
+    background: var(--surface);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .lang-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  /* Server select */
+  .server-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .server-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .server-card:hover { border-color: var(--ink); }
+  .server-card.active {
+    border-color: var(--accent);
+    background: rgba(232,65,10,0.04);
+  }
+
+  .server-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .server-desc {
+    font-size: 11px;
+    color: var(--ink2);
+    line-height: 1.4;
+  }
+
+  .server-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--yellow-bg);
+    color: var(--yellow);
+    border: 1px solid #e8c98a;
+  }
+
+  .server-badge.fast {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: #b8e0c8;
+  }
 
   /* Generate button */
   .gen-btn {
     width: 100%;
-    padding: 18px 32px;
+    padding: 20px;
     background: var(--accent);
-    color: #0a0a0f;
-    border: none;
-    border-radius: 14px;
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: all 0.25s;
-    position: relative;
-    overflow: hidden;
-    margin-top: 8px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: all 0.15s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -363,618 +376,641 @@
   }
 
   .gen-btn:hover {
-    background: #d9ff5a;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(200,240,74,0.25);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
   }
 
-  .gen-btn:active { transform: translateY(0); }
+  .gen-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
 
   .gen-btn:disabled {
-    opacity: 0.5;
+    background: #ccc;
+    border-color: #999;
+    box-shadow: 2px 2px 0 #999;
     cursor: not-allowed;
     transform: none;
-    box-shadow: none;
   }
 
-  .gen-btn .spinner {
-    width: 18px; height: 18px;
-    border: 2px solid rgba(0,0,0,0.2);
-    border-top-color: #000;
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
     display: none;
   }
 
   .gen-btn.loading .spinner { display: block; }
-  .gen-btn.loading .btn-text { opacity: 0.7; }
 
   /* Progress */
-  .progress-wrap {
-    margin-top: 16px;
-    display: none;
-  }
-
-  .progress-wrap.show { display: block; }
-
-  .progress-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .progress-bar {
-    height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    border-radius: 2px;
-    width: 0%;
-    transition: width 0.5s ease;
-  }
-
-  /* Result */
-  .result-card {
+  .progress-box {
     background: var(--card);
-    border: 1px solid var(--success);
-    border-radius: 20px;
-    padding: 28px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 20px;
     margin-top: 16px;
+    box-shadow: var(--shadow);
     display: none;
-    animation: fadeUp 0.5s ease both;
   }
+  .progress-box.show { display: block; }
 
-  .result-card.show { display: block; }
-
-  .result-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-
-  .result-title {
-    font-size: 16px;
+  .progress-status {
+    font-size: 14px;
     font-weight: 600;
-    color: var(--success);
+    color: var(--ink);
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  /* Audio player */
-  .audio-player-wrap {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
+  .progress-dots span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: dotBounce 1.2s ease-in-out infinite;
+  }
+  .progress-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .progress-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  .progress-bar-wrap {
+    background: var(--surface);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ff6b35);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  .progress-log {
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink2);
+    max-height: 60px;
+    overflow-y: auto;
+  }
+
+  /* Result */
+  .result-box {
+    background: var(--green-bg);
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 16px;
+    box-shadow: 4px 4px 0 #b8e0c8;
+    display: none;
+    animation: popIn 0.3s ease both;
+  }
+
+  .result-box.show { display: block; }
+
+  .result-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
   }
 
   audio {
     width: 100%;
-    accent-color: var(--accent);
     border-radius: 8px;
+    accent-color: var(--green);
   }
 
-  .download-btn {
+  .dl-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-top: 14px;
-    padding: 10px 20px;
-    background: rgba(77,255,166,0.1);
-    border: 1px solid rgba(77,255,166,0.25);
-    border-radius: 10px;
-    color: var(--success);
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .download-btn:hover {
-    background: rgba(77,255,166,0.18);
-    transform: translateY(-1px);
-  }
-
-  /* Error toast */
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: #ff4d6d;
+    padding: 10px 18px;
+    background: var(--green);
     color: #fff;
-    padding: 14px 24px;
-    border-radius: 100px;
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    z-index: 999;
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-    white-space: nowrap;
-    max-width: 90vw;
-    text-align: center;
-  }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* Mode toggle */
-  .mode-toggle {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .mode-btn {
-    flex: 1;
-    padding: 10px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
+    border: 2px solid #156633;
     border-radius: 10px;
-    color: var(--muted);
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 #156633;
+    transition: all 0.15s;
     cursor: pointer;
-    transition: all 0.2s;
   }
 
-  .mode-btn.active {
-    background: rgba(123,92,250,0.15);
-    border-color: var(--accent2);
-    color: var(--text);
+  .dl-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #156633;
   }
 
-  /* History */
-  .history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  /* Error */
+  .error-box {
+    background: #fff0f2;
+    border: 2px solid #e8b0bc;
+    border-radius: var(--radius);
+    padding: 16px;
     margin-top: 16px;
+    font-size: 13px;
+    color: #cc2244;
+    display: none;
+    font-weight: 500;
+    line-height: 1.5;
   }
+  .error-box.show { display: block; }
 
-  .history-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
+  /* Warning */
+  .warn-box {
+    background: var(--yellow-bg);
+    border: 1.5px solid #e8c98a;
     border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .history-item:hover {
-    border-color: var(--accent2);
-    background: rgba(123,92,250,0.06);
-  }
-
-  .history-item .hi-text {
-    flex: 1;
-    font-size: 13px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .history-item .hi-voice {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent2);
-    background: rgba(123,92,250,0.1);
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-
-  .history-item .hi-play {
-    color: var(--accent);
-    font-size: 16px;
-  }
-
-  /* Animations */
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes waveBounce {
-    0%, 100% { transform: scaleY(0.3); }
-    50% { transform: scaleY(1); }
-  }
-
-  .notice {
-    background: rgba(123,92,250,0.08);
-    border: 1px solid rgba(123,92,250,0.2);
-    border-radius: 12px;
-    padding: 14px 18px;
-    font-size: 13px;
-    color: var(--muted);
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #8a6a20;
     line-height: 1.6;
     margin-bottom: 16px;
   }
 
-  .notice strong { color: var(--accent2); }
+  /* History */
+  .history-wrap {
+    margin-top: 8px;
+    display: none;
+  }
+  .history-wrap.show { display: block; }
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .history-item:hover {
+    border-color: var(--ink);
+    transform: translateX(2px);
+  }
+  .hi-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hi-play {
+    color: var(--accent);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Animations */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wb {
+    from { transform: scaleY(0.2); opacity: 0.5; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes dotBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 500px) {
+    .server-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-
 <div class="container">
 
-  <!-- Header -->
   <header>
-    <div class="logo-badge">
-      <span class="dot"></span>
-      AI Voice Clone
-    </div>
-    <h1>Nhân Bản<br><span>Giọng Nói</span> Của Bạn</h1>
-    <p class="subtitle">Upload file giọng mình → Nhập văn bản → AI tạo giọng đọc y hệt bạn</p>
+    <div class="badge">🆓 Hoàn toàn miễn phí</div>
+    <h1>Clone Giọng Nói<br><em>Không Cần Key</em></h1>
+    <p class="subtitle">Upload giọng bạn → Nhập text → AI tạo audio giống hệt — dùng server công khai, không đăng ký.</p>
+    <div class="free-note">✅ Không cần tài khoản · Không cần thẻ · 100% miễn phí</div>
   </header>
 
-  <div class="steps-grid">
-
-    <!-- Step 1: API Key -->
-    <div class="card" id="card1">
-      <div class="card-header">
-        <div class="step-num">01</div>
-        <div>
-          <div class="card-title">ElevenLabs API Key</div>
-          <div class="card-desc">Cần key để dùng AI nhân bản giọng nói</div>
-        </div>
-      </div>
-
-      <div class="notice">
-        <strong>Miễn phí:</strong> Đăng ký tại <a href="https://elevenlabs.io" target="_blank" style="color:var(--accent)">elevenlabs.io</a> để lấy API key. Gói free cho phép clone 1 giọng & ~10,000 ký tự/tháng.
-      </div>
-
-      <div class="input-wrap">
-        <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
-        <button class="eye-btn" onclick="toggleApiKey()">👁</button>
-      </div>
-      <div class="api-hint">
-        🔑 Lấy key tại <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">elevenlabs.io → Settings → API Keys</a>
+  <!-- Step 1: Upload -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-chip">01</div>
+      <div class="card-head-text">
+        <div class="title">Upload Giọng Của Bạn</div>
+        <div class="desc">MP3, MP4, WAV · Tối thiểu 10 giây · Môi trường yên tĩnh</div>
       </div>
     </div>
 
-    <!-- Step 2: Upload voice -->
-    <div class="card" id="card2">
-      <div class="card-header">
-        <div class="step-num">02</div>
-        <div>
-          <div class="card-title">Upload Giọng Của Bạn</div>
-          <div class="card-desc">MP3 hoặc MP4 · Tối thiểu 30 giây · Càng rõ càng tốt</div>
-        </div>
-      </div>
-
-      <div class="voice-name-row" style="margin-bottom:14px;">
-        <div class="input-wrap">
-          <input type="text" id="voiceName" placeholder="Đặt tên giọng nói (vd: Giọng Minh)" />
-        </div>
-      </div>
-
-      <div class="dropzone" id="dropzone">
-        <input type="file" id="voiceFile" accept="audio/*,video/mp4" />
-        <span class="dz-icon">🎙️</span>
-        <div class="dz-text">
-          <strong>Kéo thả file vào đây</strong>
-          Hoặc click để chọn · MP3, MP4, WAV, M4A
-        </div>
-      </div>
-
-      <div class="file-info" id="fileInfo">
-        ✅ <span id="fileName">—</span>
-      </div>
-
-      <div class="waveform" id="waveform">
-        <!-- wave bars injected by JS -->
-      </div>
+    <div class="dropzone" id="dz">
+      <input type="file" id="voiceFile" accept="audio/*,video/mp4" />
+      <div class="dz-icon">🎙️</div>
+      <div class="dz-label">Kéo file vào đây hoặc bấm để chọn</div>
+      <div class="dz-hint">MP3 · MP4 · WAV · M4A · OGG</div>
     </div>
-
-    <!-- Step 3: Enter text -->
-    <div class="card" id="card3">
-      <div class="card-header">
-        <div class="step-num">03</div>
-        <div>
-          <div class="card-title">Nhập Văn Bản</div>
-          <div class="card-desc">AI sẽ đọc đoạn văn này bằng giọng của bạn</div>
-        </div>
-      </div>
-
-      <div class="text-area-wrap">
-        <div class="input-wrap">
-          <textarea id="textInput" placeholder="Nhập văn bản cần đọc ở đây...&#10;&#10;Ví dụ: Xin chào, đây là giọng nói được nhân bản bởi AI. Công nghệ này có thể tạo ra giọng đọc giống hệt giọng thật của bạn." maxlength="2500"></textarea>
-        </div>
-        <div class="char-count"><span id="charCount">0</span> / 2500</div>
-      </div>
-    </div>
-
-    <!-- Step 4: Generate -->
-    <div class="card" id="card4">
-      <div class="card-header">
-        <div class="step-num">04</div>
-        <div>
-          <div class="card-title">Tạo Giọng Đọc</div>
-          <div class="card-desc">AI sẽ clone giọng & tổng hợp âm thanh</div>
-        </div>
-      </div>
-
-      <button class="gen-btn" id="genBtn" onclick="generate()">
-        <div class="spinner"></div>
-        <span class="btn-text">✨ Tạo Giọng Đọc</span>
-      </button>
-
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-label">
-          <span id="progressLabel">Đang xử lý…</span>
-          <span id="progressPct">0%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Result -->
-    <div class="result-card" id="resultCard">
-      <div class="result-header">
-        <div class="result-title">🎉 Hoàn thành!</div>
-      </div>
-      <div class="audio-player-wrap">
-        <audio id="audioPlayer" controls></audio>
-        <br>
-        <a class="download-btn" id="downloadBtn">⬇ Tải về file MP3</a>
-      </div>
-    </div>
-
-    <!-- History -->
-    <div class="card" id="historyCard" style="display:none">
-      <div class="card-header">
-        <div class="step-num">📋</div>
-        <div>
-          <div class="card-title">Lịch Sử Tạo</div>
-          <div class="card-desc">Các file đã tạo trong phiên này</div>
-        </div>
-      </div>
-      <div class="history-list" id="historyList"></div>
-    </div>
-
+    <div class="file-pill" id="filePill">✅ <span id="fileName"></span></div>
+    <div class="wave-viz" id="waveViz"></div>
   </div>
+
+  <!-- Step 2: Text -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-chip">02</div>
+      <div class="card-head-text">
+        <div class="title">Nhập Văn Bản Cần Đọc</div>
+        <div class="desc">AI sẽ đọc đoạn này bằng giọng của bạn</div>
+      </div>
+    </div>
+
+    <textarea id="textInput" placeholder="Nhập nội dung muốn nghe ở đây...&#10;&#10;Ví dụ: Xin chào các bạn, đây là giọng nói được tạo bởi AI từ giọng thật của tôi." maxlength="500"></textarea>
+
+    <div class="char-row">
+      <span>Ngôn ngữ:</span>
+      <span><span id="charCount">0</span>/500 ký tự</span>
+    </div>
+
+    <div class="lang-row">
+      <button class="lang-btn active" data-lang="vi" onclick="selectLang(this)">🇻🇳 Tiếng Việt</button>
+      <button class="lang-btn" data-lang="en" onclick="selectLang(this)">🇺🇸 English</button>
+      <button class="lang-btn" data-lang="zh-cn" onclick="selectLang(this)">🇨🇳 中文</button>
+      <button class="lang-btn" data-lang="ja" onclick="selectLang(this)">🇯🇵 日本語</button>
+      <button class="lang-btn" data-lang="ko" onclick="selectLang(this)">🇰🇷 한국어</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Server -->
+  <div class="card">
+    <div class="card-head">
+      <div class="step-chip">03</div>
+      <div class="card-head-text">
+        <div class="title">Chọn Server AI</div>
+        <div class="desc">Server công khai miễn phí — đôi khi phải chờ hàng đợi</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      ⏳ Server công khai có thể <strong>chờ 30–120 giây</strong> do nhiều người dùng. Nếu server này bận, thử server khác.
+    </div>
+
+    <div class="server-grid">
+      <div class="server-card active" data-server="xtts" onclick="selectServer(this)">
+        <div class="server-badge fast">Phổ biến</div>
+        <div class="server-name">XTTS-v2</div>
+        <div class="server-desc">Coqui AI · Clone giọng chất lượng cao · Hỗ trợ tiếng Việt</div>
+      </div>
+      <div class="server-card" data-server="openvoice" onclick="selectServer(this)">
+        <div class="server-badge">Thay thế</div>
+        <div class="server-name">OpenVoice</div>
+        <div class="server-desc">MyShell · Clone giọng đa ngôn ngữ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate -->
+  <button class="gen-btn" id="genBtn" onclick="generate()">
+    <div class="spinner"></div>
+    <span>✨ Tạo Giọng Đọc</span>
+  </button>
+
+  <!-- Progress -->
+  <div class="progress-box" id="progressBox">
+    <div class="progress-status">
+      <span id="statusText">Đang kết nối server…</span>
+      <div class="progress-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-log" id="progressLog"></div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- Result -->
+  <div class="result-box" id="resultBox">
+    <div class="result-title">🎉 Xong! Nghe thử giọng clone của bạn:</div>
+    <audio id="audioPlayer" controls></audio>
+    <br>
+    <a class="dl-btn" id="dlBtn">⬇ Tải về</a>
+  </div>
+
+  <!-- History -->
+  <div class="history-wrap" id="historyWrap">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-head">
+        <div class="step-chip" style="background:#f5f0e8;color:var(--ink);border:2px solid var(--border);">📋</div>
+        <div class="card-head-text">
+          <div class="title">Đã Tạo</div>
+          <div class="desc">Bấm để nghe lại</div>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
 </div>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
-
 <script>
-  // ── State ──────────────────────────────────────────────
-  let clonedVoiceId = null;
-  let audioBlob = null;
-  let history = [];
+// ── State ─────────────────────────────────────────────────
+let selectedLang = 'vi';
+let selectedServer = 'xtts';
+let audioHistory = [];
 
-  // ── Waveform ───────────────────────────────────────────
-  const wf = document.getElementById('waveform');
-  for (let i = 0; i < 32; i++) {
-    const bar = document.createElement('div');
-    bar.className = 'wave-bar';
-    const h = 8 + Math.random() * 32;
-    bar.style.height = h + 'px';
-    bar.style.animationDelay = (i * 0.04) + 's';
-    bar.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
-    wf.appendChild(bar);
-  }
+// ── Wave bars ─────────────────────────────────────────────
+const wv = document.getElementById('waveViz');
+for (let i = 0; i < 28; i++) {
+  const b = document.createElement('div');
+  b.className = 'wave-bar';
+  b.style.height = (10 + Math.random() * 26) + 'px';
+  b.style.animationDelay = (i * 0.06) + 's';
+  b.style.animationDuration = (0.6 + Math.random() * 0.8) + 's';
+  wv.appendChild(b);
+}
 
-  // ── File drop ──────────────────────────────────────────
-  const dz = document.getElementById('dropzone');
-  const fi = document.getElementById('voiceFile');
+// ── Dropzone ──────────────────────────────────────────────
+const dz = document.getElementById('dz');
+const fi = document.getElementById('voiceFile');
 
-  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-  dz.addEventListener('drop', e => {
-    e.preventDefault();
-    dz.classList.remove('dragover');
-    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+fi.addEventListener('change', () => { if (fi.files[0]) handleFile(fi.files[0]); });
+
+function handleFile(f) {
+  document.getElementById('fileName').textContent = f.name;
+  document.getElementById('filePill').classList.add('show');
+  dz.classList.add('has-file');
+  wv.classList.add('show');
+}
+
+// ── Language ──────────────────────────────────────────────
+function selectLang(el) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  selectedLang = el.dataset.lang;
+}
+
+// ── Server ────────────────────────────────────────────────
+function selectServer(el) {
+  document.querySelectorAll('.server-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedServer = el.dataset.server;
+}
+
+// ── Progress helpers ──────────────────────────────────────
+function setStatus(text, pct) {
+  document.getElementById('statusText').textContent = text;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressBox').classList.add('show');
+}
+
+function log(text) {
+  const el = document.getElementById('progressLog');
+  el.textContent = '> ' + text;
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.innerHTML = '❌ <strong>Lỗi:</strong> ' + msg + '<br><small>Thử chọn server khác hoặc tải lại trang.</small>';
+  el.classList.add('show');
+}
+
+// ── File → base64 ─────────────────────────────────────────
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = () => res(reader.result);
+    reader.onerror = rej;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── Gradio helper ─────────────────────────────────────────
+async function gradioPredict(spaceUrl, data, fnIndex = 0) {
+  // Generate random session hash
+  const session = Math.random().toString(36).slice(2, 12);
+
+  // Join queue
+  const joinRes = await fetch(`${spaceUrl}/queue/join`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data, fn_index: fnIndex, session_hash: session })
   });
 
-  fi.addEventListener('change', () => {
-    if (fi.files[0]) handleFile(fi.files[0]);
-  });
+  if (!joinRes.ok) throw new Error('Không thể kết nối server (HTTP ' + joinRes.status + ')');
 
-  function handleFile(file) {
-    document.getElementById('fileName').textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
-    document.getElementById('fileInfo').classList.add('show');
-    dz.classList.add('has-file');
-    document.getElementById('waveform').classList.add('show');
-    clonedVoiceId = null; // reset voice id when new file
-  }
+  // Poll via SSE
+  return new Promise((resolve, reject) => {
+    const evtSource = new EventSource(`${spaceUrl}/queue/data?session_hash=${session}`);
+    let timeout = setTimeout(() => {
+      evtSource.close();
+      reject(new Error('Quá thời gian chờ (120s). Server đang bận, thử lại sau.'));
+    }, 120000);
 
-  // ── Char count ─────────────────────────────────────────
-  document.getElementById('textInput').addEventListener('input', function () {
-    document.getElementById('charCount').textContent = this.value.length;
-  });
-
-  // ── Toggle API key visibility ──────────────────────────
-  function toggleApiKey() {
-    const inp = document.getElementById('apiKey');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-  }
-
-  // ── Toast ──────────────────────────────────────────────
-  function showToast(msg, dur = 3500) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), dur);
-  }
-
-  // ── Progress ───────────────────────────────────────────
-  function setProgress(pct, label) {
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressPct').textContent = pct + '%';
-    document.getElementById('progressLabel').textContent = label;
-    document.getElementById('progressWrap').classList.add('show');
-  }
-
-  function hideProgress() {
-    document.getElementById('progressWrap').classList.remove('show');
-  }
-
-  // ── Generate ───────────────────────────────────────────
-  async function generate() {
-    const apiKey = document.getElementById('apiKey').value.trim();
-    const text   = document.getElementById('textInput').value.trim();
-    const vName  = document.getElementById('voiceName').value.trim() || 'My Cloned Voice';
-    const file   = fi.files[0];
-
-    if (!apiKey)  return showToast('⚠️ Nhập API Key trước nhé!');
-    if (!file)    return showToast('⚠️ Chọn file giọng nói của bạn!');
-    if (!text)    return showToast('⚠️ Nhập văn bản cần đọc!');
-
-    const btn = document.getElementById('genBtn');
-    btn.classList.add('loading');
-    btn.disabled = true;
-    document.getElementById('resultCard').classList.remove('show');
-
-    try {
-      // Step 1: Clone voice (add voice)
-      if (!clonedVoiceId) {
-        setProgress(15, '🎤 Đang upload giọng nói…');
-
-        const formData = new FormData();
-        formData.append('name', vName);
-        formData.append('files', file);
-        formData.append('description', 'Cloned via VoiceClone App');
-
-        const cloneRes = await fetch('https://api.elevenlabs.io/v1/voices/add', {
-          method: 'POST',
-          headers: { 'xi-api-key': apiKey },
-          body: formData
-        });
-
-        if (!cloneRes.ok) {
-          const err = await cloneRes.json().catch(() => ({}));
-          throw new Error(err.detail?.message || err.detail || 'Lỗi clone giọng: ' + cloneRes.status);
-        }
-
-        const cloneData = await cloneRes.json();
-        clonedVoiceId = cloneData.voice_id;
-        setProgress(50, '✅ Clone giọng thành công! Đang tổng hợp âm thanh…');
-      } else {
-        setProgress(50, '🔁 Dùng lại giọng đã clone. Đang tổng hợp âm thanh…');
-      }
-
-      // Step 2: Text-to-speech
-      setProgress(65, '🔊 AI đang tổng hợp giọng đọc…');
-
-      const ttsRes = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${clonedVoiceId}`, {
-        method: 'POST',
-        headers: {
-          'xi-api-key': apiKey,
-          'Content-Type': 'application/json',
-          'Accept': 'audio/mpeg'
-        },
-        body: JSON.stringify({
-          text: text,
-          model_id: 'eleven_multilingual_v2',
-          voice_settings: {
-            stability: 0.5,
-            similarity_boost: 0.85,
-            style: 0.2,
-            use_speaker_boost: true
+    evtSource.onmessage = (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.msg === 'queue_full') {
+          clearTimeout(timeout);
+          evtSource.close();
+          reject(new Error('Server đang quá tải. Vui lòng thử lại sau vài phút.'));
+        } else if (msg.msg === 'estimation') {
+          const pos = msg.queue_size || '?';
+          log(`Đang chờ trong hàng đợi… (vị trí ~${pos})`);
+          setStatus('⏳ Chờ server xử lý…', 40);
+        } else if (msg.msg === 'process_starts') {
+          log('Server bắt đầu xử lý…');
+          setStatus('🔄 Server đang tổng hợp giọng…', 65);
+        } else if (msg.msg === 'process_completed') {
+          clearTimeout(timeout);
+          evtSource.close();
+          if (msg.success && msg.output && msg.output.data) {
+            resolve(msg.output.data);
+          } else {
+            reject(new Error(msg.output?.error || 'Server trả về lỗi không xác định'));
           }
-        })
-      });
+        }
+      } catch {}
+    };
 
-      if (!ttsRes.ok) {
-        const err = await ttsRes.json().catch(() => ({}));
-        throw new Error(err.detail?.message || err.detail || 'Lỗi tổng hợp âm thanh: ' + ttsRes.status);
-      }
+    evtSource.onerror = () => {
+      clearTimeout(timeout);
+      evtSource.close();
+      reject(new Error('Mất kết nối tới server. Kiểm tra mạng và thử lại.'));
+    };
+  });
+}
 
-      setProgress(90, '📦 Đang chuẩn bị file âm thanh…');
+// ── XTTS handler ──────────────────────────────────────────
+async function runXTTS(text, audioB64, lang) {
+  // XTTS space: coqui/xtts (or tonyassi fork)
+  // API: fn_index 1 = tts_demo
+  // Inputs: text, language, audio_file (base64)
+  const spaceUrl = 'https://coqui-xtts.hf.space';
+  log('Kết nối XTTS server…');
+  setStatus('🔗 Đang kết nối XTTS…', 20);
 
-      audioBlob = await ttsRes.blob();
-      const url = URL.createObjectURL(audioBlob);
+  // Map language codes
+  const langMap = { 'vi': 'vi', 'en': 'en', 'zh-cn': 'zh-cn', 'ja': 'ja', 'ko': 'ko' };
+  const xttsLang = langMap[lang] || 'en';
 
-      const player = document.getElementById('audioPlayer');
-      player.src = url;
+  const data = [
+    text,
+    xttsLang,
+    { data: audioB64, name: 'voice.mp3' }, // speaker audio
+    { data: audioB64, name: 'voice.mp3' }, // microphone (same)
+    false, // use mic
+    false, // clean_ref
+    false, // voice_cleanup
+  ];
 
-      const dlBtn = document.getElementById('downloadBtn');
-      dlBtn.href = url;
-      dlBtn.download = 'voice-clone-' + Date.now() + '.mp3';
-      dlBtn.onclick = null;
+  return await gradioPredict(spaceUrl, data, 1);
+}
 
-      setProgress(100, '🎉 Hoàn thành!');
-      document.getElementById('resultCard').classList.add('show');
+// ── OpenVoice handler ─────────────────────────────────────
+async function runOpenVoice(text, audioB64, lang) {
+  const spaceUrl = 'https://myshell-ai-openvoice-v2.hf.space';
+  log('Kết nối OpenVoice server…');
+  setStatus('🔗 Đang kết nối OpenVoice…', 20);
 
-      // Add to history
-      addHistory(text, vName, url);
+  const data = [
+    text,
+    lang,
+    { data: audioB64, name: 'voice.mp3' },
+    0.3
+  ];
 
-      setTimeout(hideProgress, 1500);
+  return await gradioPredict(spaceUrl, data, 0);
+}
 
-    } catch (e) {
-      hideProgress();
-      showToast('❌ ' + (e.message || 'Có lỗi xảy ra. Thử lại nhé!'), 5000);
-      console.error(e);
-    } finally {
-      btn.classList.remove('loading');
-      btn.disabled = false;
+// ── Extract audio from Gradio response ───────────────────
+function extractAudioFromResponse(result) {
+  // Result can be array; find the audio item
+  for (const item of result) {
+    if (item && typeof item === 'object') {
+      // Gradio returns {name, data, is_file} or {path, url} etc
+      if (item.data && item.data.startsWith('data:audio')) return item.data;
+      if (item.url) return item.url;
+      if (item.name) return item.name; // might be a temp path
+    }
+    if (typeof item === 'string' && (item.startsWith('data:audio') || item.includes('.wav') || item.includes('.mp3'))) {
+      return item;
     }
   }
+  return null;
+}
 
-  // ── History ────────────────────────────────────────────
-  function addHistory(text, voiceName, url) {
-    const item = { text: text.slice(0, 80) + (text.length > 80 ? '…' : ''), voiceName, url };
-    history.unshift(item);
+// ── Main generate ─────────────────────────────────────────
+async function generate() {
+  const text = document.getElementById('textInput').value.trim();
+  const file = fi.files[0];
 
-    document.getElementById('historyCard').style.display = 'block';
-    const list = document.getElementById('historyList');
-    list.innerHTML = '';
+  if (!file) return alert('⚠️ Vui lòng chọn file giọng nói trước!');
+  if (!text) return alert('⚠️ Vui lòng nhập văn bản cần đọc!');
 
-    history.slice(0, 5).forEach((h, i) => {
-      const div = document.createElement('div');
-      div.className = 'history-item';
-      div.innerHTML = `
-        <span class="hi-play">▶</span>
-        <span class="hi-text">${h.text}</span>
-        <span class="hi-voice">${h.voiceName}</span>
-      `;
-      div.onclick = () => {
-        document.getElementById('audioPlayer').src = h.url;
-        document.getElementById('resultCard').classList.add('show');
-        document.getElementById('audioPlayer').play();
-      };
-      list.appendChild(div);
-    });
+  const btn = document.getElementById('genBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  document.getElementById('errorBox').classList.remove('show');
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('progressBox').classList.add('show');
+
+  try {
+    // Convert file to base64
+    setStatus('📁 Đang đọc file âm thanh…', 10);
+    log('Chuyển đổi file sang base64…');
+    const audioB64 = await fileToBase64(file);
+
+    // Run selected server
+    let result;
+    if (selectedServer === 'xtts') {
+      result = await runXTTS(text, audioB64, selectedLang);
+    } else {
+      result = await runOpenVoice(text, audioB64, selectedLang);
+    }
+
+    setStatus('✅ Hoàn thành! Đang tải audio…', 95);
+    log('Nhận kết quả từ server…');
+
+    // Extract audio
+    const audioSrc = extractAudioFromResponse(result);
+
+    if (!audioSrc) {
+      throw new Error('Server không trả về audio. Có thể do giọng quá ngắn hoặc ngôn ngữ chưa được hỗ trợ.');
+    }
+
+    // Show result
+    const player = document.getElementById('audioPlayer');
+    player.src = audioSrc;
+
+    const dlBtn = document.getElementById('dlBtn');
+    dlBtn.href = audioSrc;
+    dlBtn.download = 'voice-clone-' + Date.now() + '.wav';
+
+    document.getElementById('resultBox').classList.add('show');
+    setStatus('🎉 Hoàn thành!', 100);
+
+    // History
+    addHistory(text, audioSrc);
+
+    setTimeout(() => document.getElementById('progressBox').classList.remove('show'), 2000);
+
+  } catch (err) {
+    document.getElementById('progressBox').classList.remove('show');
+    showError(err.message || 'Lỗi không xác định');
+    console.error(err);
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
   }
+}
 
-  // ── Enter to submit ────────────────────────────────────
-  document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
+// ── History ───────────────────────────────────────────────
+function addHistory(text, src) {
+  audioHistory.unshift({ text: text.slice(0, 60) + (text.length > 60 ? '…' : ''), src });
+  const wrap = document.getElementById('historyWrap');
+  const list = document.getElementById('historyList');
+  wrap.classList.add('show');
+  list.innerHTML = '';
+  audioHistory.slice(0, 4).forEach(h => {
+    const div = document.createElement('div');
+    div.className = 'history-item';
+    div.innerHTML = `<span class="hi-play">▶</span><span class="hi-text">${h.text}</span>`;
+    div.onclick = () => {
+      document.getElementById('audioPlayer').src = h.src;
+      document.getElementById('resultBox').classList.add('show');
+      document.getElementById('audioPlayer').play();
+    };
+    list.appendChild(div);
   });
+}
+
+// ── Char count ────────────────────────────────────────────
+document.getElementById('textInput').addEventListener('input', function () {
+  document.getElementById('charCount').textContent = this.value.length;
+});
+
+// ── Ctrl+Enter ────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
+});
 </script>
 </body>
 </html>
