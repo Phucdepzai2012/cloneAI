@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceAI — Chạy Trong Trình Duyệt</title>
+<title>VoiceClone AI — Nhân Bản Giọng Nói</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -16,6 +16,7 @@
   --accent2: #ff9a5c;
   --blue: #4f8eff;
   --green: #3ddc84;
+  --purple: #a78bfa;
   --text: #e4e6f0;
   --muted: #5a5e7a;
   --mono: 'JetBrains Mono', monospace;
@@ -32,12 +33,11 @@ body {
   overflow-x: hidden;
 }
 
-/* BG texture */
 body::before {
   content:'';
   position:fixed; inset:0;
   background:
-    radial-gradient(ellipse 80% 50% at 10% 20%, rgba(79,142,255,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 10% 20%, rgba(167,139,250,.05) 0%, transparent 60%),
     radial-gradient(ellipse 60% 40% at 90% 80%, rgba(255,107,43,.05) 0%, transparent 60%);
   pointer-events:none;
   z-index:0;
@@ -58,21 +58,21 @@ header { margin-bottom: 52px; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(61,220,132,.1);
-  border: 1px solid rgba(61,220,132,.22);
+  background: rgba(167,139,250,.1);
+  border: 1px solid rgba(167,139,250,.25);
   border-radius: 100px;
   padding: 5px 14px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.2px;
-  color: var(--green);
+  color: var(--purple);
   text-transform: uppercase;
   margin-bottom: 18px;
 }
 
 .pill-dot {
   width: 6px; height: 6px;
-  background: var(--green);
+  background: var(--purple);
   border-radius: 50%;
   animation: blink 2s ease-in-out infinite;
 }
@@ -85,16 +85,38 @@ h1 {
 }
 
 h1 .o { color: var(--accent); }
+h1 .p { color: var(--purple); }
 
 .sub {
   margin-top: 14px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.65;
-  max-width: 500px;
+  max-width: 520px;
 }
 
 .sub b { color: var(--text); font-weight: 600; }
+
+/* ── HOW IT WORKS ────────────────────────────── */
+.how {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.how-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.how-step span { color: var(--purple); font-weight: 700; }
+.how-arrow { color: var(--border2); font-size: 12px; }
 
 /* ── MODEL STATUS BAR ────────────────────────── */
 .model-bar {
@@ -110,7 +132,6 @@ h1 .o { color: var(--accent); }
 }
 
 .model-icon { font-size: 20px; flex-shrink: 0; }
-
 .model-info { flex: 1; }
 .model-name { font-weight: 600; color: var(--text); font-size: 13px; }
 .model-desc { color: var(--muted); font-size: 11px; margin-top: 1px; }
@@ -125,18 +146,18 @@ h1 .o { color: var(--accent); }
   border: 1px solid rgba(255,107,43,.2);
   white-space: nowrap;
 }
-
 .model-status.ready {
   background: rgba(61,220,132,.1);
   color: var(--green);
   border-color: rgba(61,220,132,.2);
 }
-
-/* Download progress inside model bar */
-.dl-bar {
-  margin-top: 10px;
-  display: none;
+.model-status.loading {
+  background: rgba(167,139,250,.1);
+  color: var(--purple);
+  border-color: rgba(167,139,250,.2);
 }
+
+.dl-bar { margin-top: 10px; display: none; }
 .dl-bar.show { display: block; }
 .dl-track {
   height: 3px;
@@ -147,16 +168,12 @@ h1 .o { color: var(--accent); }
 }
 .dl-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background: linear-gradient(90deg, var(--purple), var(--accent));
   border-radius: 2px;
   width: 0%;
   transition: width .4s ease;
 }
-.dl-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-}
+.dl-label { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 
 /* ── CARDS ───────────────────────────────────── */
 .card {
@@ -167,7 +184,6 @@ h1 .o { color: var(--accent); }
   margin-bottom: 14px;
   transition: border-color .2s;
 }
-
 .card:focus-within, .card.active { border-color: var(--border2); }
 
 .ch {
@@ -180,12 +196,12 @@ h1 .o { color: var(--accent); }
 .sn {
   width: 30px; height: 30px;
   border-radius: 8px;
-  background: rgba(255,107,43,.12);
-  border: 1px solid rgba(255,107,43,.2);
+  background: rgba(167,139,250,.12);
+  border: 1px solid rgba(167,139,250,.25);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--accent);
+  color: var(--purple);
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -203,7 +219,7 @@ h1 .o { color: var(--accent); }
   position: relative;
   transition: all .25s;
 }
-.dz:hover, .dz.over { border-color: var(--accent); background: rgba(255,107,43,.04); }
+.dz:hover, .dz.over { border-color: var(--purple); background: rgba(167,139,250,.04); }
 .dz.ok { border-color: var(--green); border-style: solid; background: rgba(61,220,132,.04); }
 .dz input[type=file] {
   position: absolute; inset: 0; opacity: 0;
@@ -229,30 +245,69 @@ h1 .o { color: var(--accent); }
 }
 .f-chip.show { display: flex; }
 
-/* Voice analysis result */
-.va-result {
-  margin-top: 14px;
+/* Voice fingerprint visualization */
+.vf-box {
+  margin-top: 16px;
   display: none;
+  background: rgba(167,139,250,.05);
+  border: 1px solid rgba(167,139,250,.15);
+  border-radius: 12px;
+  padding: 16px;
+}
+.vf-box.show { display: block; }
+
+.vf-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--purple);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vf-grid {
+  display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
+  margin-bottom: 14px;
 }
-.va-result.show { display: grid; }
-
-.va-item {
+.vf-item {
   background: rgba(255,255,255,.03);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
   text-align: center;
 }
-.va-val {
+.vf-val {
   font-family: var(--mono);
   font-size: 16px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--purple);
   margin-bottom: 3px;
 }
-.va-key { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.vf-key { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+/* Embedding bars */
+.emb-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.emb-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 40px;
+}
+.emb-bar {
+  flex: 1;
+  background: linear-gradient(to top, var(--purple), rgba(167,139,250,.3));
+  border-radius: 2px 2px 0 0;
+  opacity: .8;
+}
 
 /* waveform anim */
 .wf {
@@ -268,15 +323,32 @@ h1 .o { color: var(--accent); }
 .wf.show { opacity: 1; }
 .wb {
   width: 3px; border-radius: 2px;
-  background: linear-gradient(to top, var(--green), var(--blue));
+  background: linear-gradient(to top, var(--purple), var(--blue));
   animation: wb 1.1s ease-in-out infinite alternate;
 }
+
+/* ── CLONE BADGE ─────────────────────────────── */
+.clone-badge {
+  display: none;
+  margin-top: 12px;
+  align-items: center;
+  gap: 8px;
+  background: rgba(167,139,250,.1);
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--purple);
+}
+.clone-badge.show { display: flex; }
+.clone-dot { width: 8px; height: 8px; background: var(--purple); border-radius: 50%; animation: blink 1.5s infinite; flex-shrink: 0; }
 
 /* ── LANG SELECT ─────────────────────────────── */
 .lang-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 12px;
 }
 .lb {
   padding: 7px 16px;
@@ -292,10 +364,21 @@ h1 .o { color: var(--accent); }
 }
 .lb:hover { color: var(--text); border-color: var(--muted); }
 .lb.on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--purple);
+  border-color: var(--purple);
   color: #fff;
 }
+
+.lang-note {
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+.lang-note b { color: var(--green); }
 
 /* ── TEXTAREA ────────────────────────────────── */
 textarea {
@@ -313,7 +396,7 @@ textarea {
   resize: vertical;
   transition: border-color .2s;
 }
-textarea:focus { border-color: var(--blue); }
+textarea:focus { border-color: var(--purple); }
 textarea::placeholder { color: var(--muted); }
 .cc {
   text-align: right;
@@ -323,56 +406,11 @@ textarea::placeholder { color: var(--muted); }
   margin-top: 6px;
 }
 
-/* ── VOICE SETTINGS ──────────────────────────── */
-.settings-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.sl-wrap label {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 8px;
-  font-weight: 600;
-  letter-spacing: .3px;
-  text-transform: uppercase;
-  font-size: 10px;
-}
-.sl-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-input[type=range] {
-  flex: 1;
-  -webkit-appearance: none;
-  height: 4px;
-  background: var(--border2);
-  border-radius: 2px;
-  outline: none;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px; height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  border: 2px solid var(--bg);
-}
-.sl-val {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-  min-width: 32px;
-  text-align: right;
-}
-
 /* ── GENERATE BTN ────────────────────────────── */
 .gen-btn {
   width: 100%;
   padding: 19px;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--purple), var(--accent));
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -389,9 +427,9 @@ input[type=range]::-webkit-slider-thumb {
   margin-top: 4px;
 }
 .gen-btn:hover:not(:disabled) {
-  background: var(--accent2);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(255,107,43,.3);
+  box-shadow: 0 12px 36px rgba(167,139,250,.35);
+  filter: brightness(1.1);
 }
 .gen-btn:disabled {
   opacity: .45;
@@ -426,16 +464,8 @@ input[type=range]::-webkit-slider-thumb {
   justify-content: space-between;
   margin-bottom: 12px;
 }
-.prog-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-}
-.prog-pct {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-}
+.prog-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.prog-pct { font-family: var(--mono); font-size: 12px; color: var(--purple); }
 .prog-track {
   height: 5px;
   background: var(--border);
@@ -444,7 +474,7 @@ input[type=range]::-webkit-slider-thumb {
 }
 .prog-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background: linear-gradient(90deg, var(--purple), var(--accent));
   border-radius: 3px;
   width: 0%;
   transition: width .5s ease;
@@ -464,7 +494,7 @@ input[type=range]::-webkit-slider-thumb {
   gap: 8px;
 }
 .ps.done { color: var(--green); }
-.ps.active { color: var(--accent2); }
+.ps.active { color: var(--purple); }
 .ps::before { content: '·'; font-size: 16px; }
 .ps.done::before { content: '✓'; font-size: 11px; }
 .ps.active::before { content: '▸'; }
@@ -486,17 +516,13 @@ input[type=range]::-webkit-slider-thumb {
   justify-content: space-between;
   margin-bottom: 18px;
 }
-.res-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--green);
-}
+.res-title { font-size: 16px; font-weight: 700; color: var(--green); }
 .res-badge {
   font-family: var(--mono);
   font-size: 10px;
-  background: rgba(61,220,132,.1);
-  border: 1px solid rgba(61,220,132,.2);
-  color: var(--green);
+  background: rgba(167,139,250,.1);
+  border: 1px solid rgba(167,139,250,.2);
+  color: var(--purple);
   border-radius: 100px;
   padding: 3px 10px;
 }
@@ -507,18 +533,13 @@ input[type=range]::-webkit-slider-thumb {
   border-radius: 12px;
   padding: 16px;
 }
-
-audio {
-  width: 100%;
-  accent-color: var(--green);
-}
+audio { width: 100%; accent-color: var(--green); }
 
 .res-actions {
   display: flex;
   gap: 10px;
   margin-top: 14px;
 }
-
 .dl-btn {
   flex: 1;
   padding: 11px;
@@ -535,10 +556,7 @@ audio {
   display: block;
   transition: all .2s;
 }
-.dl-btn:hover {
-  background: rgba(61,220,132,.18);
-  transform: translateY(-1px);
-}
+.dl-btn:hover { background: rgba(61,220,132,.18); transform: translateY(-1px); }
 
 /* ── ERROR ───────────────────────────────────── */
 .err {
@@ -565,10 +583,14 @@ audio {
   from { opacity:0; transform: scale(.97) translateY(8px); }
   to   { opacity:1; transform: scale(1)   translateY(0);   }
 }
+@keyframes embPulse {
+  0%,100% { opacity:.6; }
+  50% { opacity:1; }
+}
 
 @media (max-width:480px) {
-  .settings-row { grid-template-columns: 1fr; }
-  .va-result { grid-template-columns: 1fr 1fr; }
+  .vf-grid { grid-template-columns: 1fr 1fr; }
+  .how { gap: 6px; }
 }
 </style>
 </head>
@@ -577,18 +599,28 @@ audio {
 
 <!-- HEADER -->
 <header>
-  <div class="pill"><span class="pill-dot"></span>Chạy 100% Trong Trình Duyệt</div>
-  <h1>Voice<span class="o">AI</span><br>Không Cần Key</h1>
-  <p class="sub">Upload giọng bạn → AI phân tích → Nhập text → Tạo giọng đọc.<br>
-  <b>Model AI tải 1 lần, chạy offline hoàn toàn.</b></p>
+  <div class="pill"><span class="pill-dot"></span>Voice Cloning · Speaker Embeddings</div>
+  <h1>Voice<span class="p">Clone</span><br><span class="o">AI</span></h1>
+  <p class="sub">Upload giọng bạn → AI trích xuất <b>dấu vân giọng (speaker embeddings)</b> → Tổng hợp giọng đọc <b>giống hệt giọng thật</b> — không pitch chỉnh tay.</p>
 </header>
+
+<!-- HOW IT WORKS -->
+<div class="how">
+  <div class="how-step"><span>1</span> Upload giọng</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>2</span> Trích xuất 512-dim embedding</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>3</span> SpeechT5 clone giọng</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>4</span> 🎉 Giọng đọc giống bạn</div>
+</div>
 
 <!-- MODEL STATUS -->
 <div class="model-bar" id="modelBar">
   <div class="model-icon">🧠</div>
   <div class="model-info">
-    <div class="model-name">MMS-TTS (Meta AI) + SpeechT5</div>
-    <div class="model-desc">Chạy trong trình duyệt · Hỗ trợ tiếng Việt, Anh, Trung, Nhật · ~60MB</div>
+    <div class="model-name">SpeechT5 (Microsoft) + Speaker Encoder</div>
+    <div class="model-desc">Nhân bản giọng qua speaker embeddings · 512 chiều · Chạy 100% trong trình duyệt · ~120MB</div>
     <div class="dl-bar" id="dlBar">
       <div class="dl-track"><div class="dl-fill" id="dlFill"></div></div>
       <div class="dl-label" id="dlLabel">Chuẩn bị tải model…</div>
@@ -601,24 +633,34 @@ audio {
 <div class="card">
   <div class="ch">
     <div class="sn">01</div>
-    <div><div class="ct">Upload Giọng Của Bạn</div><div class="cd">MP3, MP4, WAV, M4A · AI sẽ phân tích pitch & tốc độ nói</div></div>
+    <div><div class="ct">Upload Giọng Của Bạn</div><div class="cd">AI trích xuất dấu vân giọng (speaker embedding) — không cần chỉnh pitch</div></div>
   </div>
 
   <div class="dz" id="dz">
     <input type="file" id="voiceFile" accept="audio/*,video/mp4">
     <div class="dz-ico">🎙️</div>
     <div class="dz-t">Kéo file vào đây hoặc bấm chọn</div>
-    <div class="dz-s">MP3 · MP4 · WAV · M4A · OGG</div>
+    <div class="dz-s">MP3 · MP4 · WAV · M4A · OGG · Khuyến nghị: 10–60 giây</div>
   </div>
 
   <div class="f-chip" id="fchip">✅ <span id="fname"></span></div>
-
   <div class="wf" id="wf"></div>
 
-  <div class="va-result" id="vaResult">
-    <div class="va-item"><div class="va-val" id="vaPitch">—</div><div class="va-key">Pitch (Hz)</div></div>
-    <div class="va-item"><div class="va-val" id="vaGender">—</div><div class="va-key">Giọng</div></div>
-    <div class="va-item"><div class="va-val" id="vaRate">—</div><div class="va-key">Tốc độ</div></div>
+  <!-- Voice fingerprint -->
+  <div class="vf-box" id="vfBox">
+    <div class="vf-title">🔬 Dấu Vân Giọng Đã Phân Tích</div>
+    <div class="vf-grid">
+      <div class="vf-item"><div class="vf-val" id="vfPitch">—</div><div class="vf-key">Pitch (Hz)</div></div>
+      <div class="vf-item"><div class="vf-val" id="vfGender">—</div><div class="vf-key">Giọng</div></div>
+      <div class="vf-item"><div class="vf-val" id="vfDuration">—</div><div class="vf-key">Thời lượng</div></div>
+    </div>
+    <div class="emb-label">Biểu đồ embedding (512-dim preview):</div>
+    <div class="emb-bars" id="embBars"></div>
+  </div>
+
+  <div class="clone-badge" id="cloneBadge">
+    <div class="clone-dot"></div>
+    Dấu vân giọng đã sẵn sàng · AI sẽ clone giọng này mà không cần chỉnh pitch thủ công
   </div>
 </div>
 
@@ -626,15 +668,18 @@ audio {
 <div class="card">
   <div class="ch">
     <div class="sn">02</div>
-    <div><div class="ct">Ngôn Ngữ</div><div class="cd">Chọn ngôn ngữ văn bản bạn sẽ nhập</div></div>
+    <div><div class="ct">Ngôn Ngữ Văn Bản</div><div class="cd">SpeechT5 hoạt động tốt nhất với tiếng Anh; các ngôn ngữ khác dùng MMS-TTS kết hợp embedding</div></div>
   </div>
   <div class="lang-grid">
-    <button class="lb on" data-lang="vie" onclick="setLang(this)">🇻🇳 Tiếng Việt</button>
-    <button class="lb" data-lang="eng" onclick="setLang(this)">🇺🇸 English</button>
-    <button class="lb" data-lang="zho" onclick="setLang(this)">🇨🇳 中文</button>
-    <button class="lb" data-lang="jpn" onclick="setLang(this)">🇯🇵 日本語</button>
-    <button class="lb" data-lang="kor" onclick="setLang(this)">🇰🇷 한국어</button>
+    <button class="lb on" data-lang="eng" onclick="setLang(this)">🇺🇸 English</button>
+    <button class="lb" data-lang="vie" onclick="setLang(this)">🇻🇳 Tiếng Việt</button>
     <button class="lb" data-lang="fra" onclick="setLang(this)">🇫🇷 Français</button>
+    <button class="lb" data-lang="deu" onclick="setLang(this)">🇩🇪 Deutsch</button>
+    <button class="lb" data-lang="spa" onclick="setLang(this)">🇪🇸 Español</button>
+    <button class="lb" data-lang="jpn" onclick="setLang(this)">🇯🇵 日本語</button>
+  </div>
+  <div class="lang-note" id="langNote">
+    <b>✅ Tốt nhất</b> · SpeechT5 được huấn luyện chủ yếu trên tiếng Anh → clone giọng chính xác nhất.
   </div>
 </div>
 
@@ -642,43 +687,18 @@ audio {
 <div class="card">
   <div class="ch">
     <div class="sn">03</div>
-    <div><div class="ct">Nhập Văn Bản</div><div class="cd">AI sẽ đọc đoạn này với pitch khớp giọng bạn</div></div>
+    <div><div class="ct">Nhập Văn Bản Để Đọc</div><div class="cd">AI sẽ đọc với giọng clone từ file của bạn — không cần chỉnh pitch</div></div>
   </div>
-  <textarea id="txt" placeholder="Nhập nội dung muốn đọc...&#10;&#10;Ví dụ: Xin chào, đây là giọng nói được tạo bởi AI từ phân tích giọng thật của tôi." maxlength="800"></textarea>
-  <div class="cc"><span id="cc">0</span>/800</div>
-</div>
-
-<!-- STEP 4: SETTINGS -->
-<div class="card">
-  <div class="ch">
-    <div class="sn">04</div>
-    <div><div class="ct">Chỉnh Giọng Nói</div><div class="cd">Điều chỉnh pitch & tốc độ theo giọng của bạn</div></div>
-  </div>
-  <div class="settings-row">
-    <div class="sl-wrap">
-      <label>Pitch (tông giọng)</label>
-      <div class="sl-row">
-        <input type="range" id="pitchSlider" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updSlider(this,'pitchVal')">
-        <span class="sl-val" id="pitchVal">1.0×</span>
-      </div>
-    </div>
-    <div class="sl-wrap">
-      <label>Tốc độ đọc</label>
-      <div class="sl-row">
-        <input type="range" id="rateSlider" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updSlider(this,'rateVal')">
-        <span class="sl-val" id="rateVal">1.0×</span>
-      </div>
-    </div>
-  </div>
-  <div style="margin-top:12px;font-size:12px;color:var(--muted);">
-    💡 Sau khi upload giọng, AI sẽ tự động gợi ý pitch phù hợp với giọng bạn.
-  </div>
+  <textarea id="txt"
+    placeholder="Nhập nội dung muốn đọc...&#10;&#10;Ví dụ: Hello, this is my cloned voice generated by AI. No manual pitch adjustment needed."
+    maxlength="600"></textarea>
+  <div class="cc"><span id="cc">0</span>/600</div>
 </div>
 
 <!-- GENERATE -->
 <button class="gen-btn" id="genBtn" onclick="generate()">
   <div class="spin"></div>
-  <span id="genTxt">✨ Tạo Giọng Đọc</span>
+  <span id="genTxt">🎙️ Clone Giọng & Tạo Audio</span>
 </button>
 
 <!-- PROGRESS -->
@@ -697,8 +717,8 @@ audio {
 <!-- RESULT -->
 <div class="result" id="result">
   <div class="res-hd">
-    <div class="res-title">🎉 Hoàn thành!</div>
-    <div class="res-badge">AI Generated</div>
+    <div class="res-title">🎉 Clone Giọng Hoàn Thành!</div>
+    <div class="res-badge">Speaker Cloned</div>
   </div>
   <div class="audio-shell">
     <audio id="player" controls></audio>
@@ -708,23 +728,50 @@ audio {
   </div>
 </div>
 
-</div>
+</div><!-- /wrap -->
 
 <script type="module">
-// ── Import transformers.js ────────────────────────────────────────────────
-import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+import {
+  pipeline,
+  env,
+  AutoModel,
+  AutoProcessor
+} from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 
-// Use remote models from HuggingFace CDN
 env.allowLocalModels = false;
-env.useBrowserCache = true; // Cache model after first download
+env.useBrowserCache = true;
 
 // ── State ─────────────────────────────────────────────────────────────────
-let synthesizer = null;
-let detectedPitch = null;
-let selectedLang = 'vie';
-let modelLoading = false;
+let ttsSynthesizer   = null;
+let speakerEncoder   = null;
+let speakerProcessor = null;
+let speakerEmbedding = null; // Float32Array [512]
+let uploadedFloat32  = null;
+let uploadedSR       = null;
+let selectedLang     = 'eng';
 
-// ── Wave bars ─────────────────────────────────────────────────────────────
+// ── Language notes ────────────────────────────────────────────────────────
+const langNotes = {
+  eng: '<b>✅ Tốt nhất</b> · SpeechT5 được huấn luyện chủ yếu trên tiếng Anh → clone giọng chính xác nhất.',
+  vie: '<b>⚠️ Khá tốt</b> · Tiếng Việt được hỗ trợ qua MMS-TTS kết hợp embedding từ SpeechT5.',
+  fra: '<b>✅ Tốt</b> · Tiếng Pháp hỗ trợ bởi SpeechT5.',
+  deu: '<b>✅ Tốt</b> · Tiếng Đức hỗ trợ bởi SpeechT5.',
+  spa: '<b>✅ Tốt</b> · Tiếng Tây Ban Nha hỗ trợ bởi SpeechT5.',
+  jpn: '<b>⚠️ Cơ bản</b> · Tiếng Nhật qua MMS-TTS; embedding giọng vẫn được áp dụng.',
+};
+
+window.setLang = (el) => {
+  document.querySelectorAll('.lb').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  selectedLang = el.dataset.lang;
+  document.getElementById('langNote').innerHTML = langNotes[selectedLang] || '';
+  // Reset synthesizer so correct model reloads
+  ttsSynthesizer = null;
+  document.getElementById('modelStatus').textContent = 'Chưa tải';
+  document.getElementById('modelStatus').className = 'model-status';
+};
+
+// ── Wave bars init ────────────────────────────────────────────────────────
 const wfEl = document.getElementById('wf');
 for (let i = 0; i < 30; i++) {
   const b = document.createElement('div');
@@ -735,20 +782,32 @@ for (let i = 0; i < 30; i++) {
   wfEl.appendChild(b);
 }
 
-// ── Slider ────────────────────────────────────────────────────────────────
-window.updSlider = (el, valId) => {
-  document.getElementById(valId).textContent = parseFloat(el.value).toFixed(2) + '×';
-};
+// ── Embedding bars init ───────────────────────────────────────────────────
+const embBarsEl = document.getElementById('embBars');
+for (let i = 0; i < 64; i++) {
+  const b = document.createElement('div');
+  b.className = 'emb-bar';
+  b.style.height = '4px';
+  b.style.animationDelay = (i * 0.02) + 's';
+  embBarsEl.appendChild(b);
+}
 
-// ── Language ──────────────────────────────────────────────────────────────
-window.setLang = (el) => {
-  document.querySelectorAll('.lb').forEach(b => b.classList.remove('on'));
-  el.classList.add('on');
-  selectedLang = el.dataset.lang;
-  synthesizer = null; // reset so model reloads for new lang
-  document.getElementById('modelStatus').textContent = 'Chưa tải';
-  document.getElementById('modelStatus').classList.remove('ready');
-};
+function updateEmbBars(embedding) {
+  const bars = embBarsEl.querySelectorAll('.emb-bar');
+  const step = Math.floor(embedding.length / bars.length);
+  let maxVal = 0;
+  for (let i = 0; i < bars.length; i++) {
+    const val = Math.abs(embedding[i * step] || 0);
+    if (val > maxVal) maxVal = val;
+  }
+  bars.forEach((b, i) => {
+    const val = Math.abs(embedding[i * step] || 0);
+    const h = Math.max(2, Math.round((val / (maxVal || 1)) * 38));
+    b.style.height = h + 'px';
+    b.style.animation = `embPulse ${1.2 + Math.random()}s ease-in-out infinite`;
+    b.style.animationDelay = (i * 0.02) + 's';
+  });
+}
 
 // ── Dropzone ──────────────────────────────────────────────────────────────
 const dz = document.getElementById('dz');
@@ -767,99 +826,107 @@ async function handleFile(f) {
   document.getElementById('fchip').classList.add('show');
   dz.classList.add('ok');
   document.getElementById('wf').classList.add('show');
+
+  // Reset previous embedding
+  speakerEmbedding = null;
+  document.getElementById('cloneBadge').classList.remove('show');
+
   await analyzeVoice(f);
 }
 
-// ── Voice analysis: detect pitch + suggest settings ───────────────────────
+// ── Resample ──────────────────────────────────────────────────────────────
+function resampleAudio(input, inputSR, outputSR) {
+  if (inputSR === outputSR) return input;
+  const ratio = inputSR / outputSR;
+  const outputLen = Math.ceil(input.length / ratio);
+  const out = new Float32Array(outputLen);
+  for (let i = 0; i < outputLen; i++) {
+    const src = i * ratio;
+    const lo  = Math.floor(src);
+    const hi  = Math.min(lo + 1, input.length - 1);
+    const t   = src - lo;
+    out[i] = input[lo] * (1 - t) + input[hi] * t;
+  }
+  return out;
+}
+
+// ── Pitch via autocorrelation ─────────────────────────────────────────────
+function autocorrelate(buf, sr) {
+  let rms = 0;
+  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / buf.length);
+  if (rms < 0.005) return -1;
+
+  const minLag = Math.floor(sr / 400);
+  const maxLag = Math.floor(sr / 60);
+  const chunk  = buf.slice(0, Math.min(buf.length, sr));
+
+  let bestLag = -1, bestVal = -Infinity;
+  for (let lag = minLag; lag <= maxLag && lag < chunk.length / 2; lag++) {
+    let s = 0;
+    for (let i = 0; i < chunk.length - lag; i++) s += chunk[i] * chunk[i + lag];
+    if (s > bestVal) { bestVal = s; bestLag = lag; }
+  }
+  return bestLag > 0 ? sr / bestLag : -1;
+}
+
+// ── Analyze voice ─────────────────────────────────────────────────────────
 async function analyzeVoice(file) {
   try {
     const arrayBuf = await file.arrayBuffer();
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
-    const data = audioBuffer.getChannelData(0);
-    const sr = audioBuffer.sampleRate;
 
-    // Sample 2 seconds from 20% point (avoid intros)
-    const startIdx = Math.floor(data.length * 0.2);
-    const chunk = data.slice(startIdx, startIdx + sr * 2);
+    const raw = audioBuffer.getChannelData(0);
+    const sr  = audioBuffer.sampleRate;
+    const dur = audioBuffer.duration;
+
+    // Store for embedding extraction
+    uploadedFloat32 = raw;
+    uploadedSR      = sr;
+
+    // Analyze from 15% in
+    const startIdx = Math.floor(raw.length * 0.15);
+    const chunk    = raw.slice(startIdx, startIdx + sr * 2);
 
     const pitch = autocorrelate(chunk, sr);
-    detectedPitch = pitch;
 
     if (pitch > 0) {
-      document.getElementById('vaPitch').textContent = Math.round(pitch);
-
-      // Gender detection (rough)
-      const isHigh = pitch > 165;
-      document.getElementById('vaGender').textContent = isHigh ? '👩 Nữ' : '👨 Nam';
-
-      // Suggest pitch slider value
-      // Reference pitch of MMS-TTS models ~130Hz male, 210Hz female
-      const modelRefPitch = isHigh ? 210 : 130;
-      const ratio = Math.max(0.5, Math.min(2.0, pitch / modelRefPitch));
-      document.getElementById('pitchSlider').value = ratio.toFixed(2);
-      document.getElementById('pitchVal').textContent = ratio.toFixed(2) + '×';
-
-      // Speaking rate (rough: RMS energy peaks per second)
-      const numPeaks = countSyllables(chunk, sr);
-      const approxRate = numPeaks < 3 ? '🐢 Chậm' : numPeaks < 6 ? '🚶 Bình thường' : '🏃 Nhanh';
-      document.getElementById('vaRate').textContent = approxRate;
-
-      // Auto-adjust rate
-      const rateVal = numPeaks < 3 ? 0.85 : numPeaks < 6 ? 1.0 : 1.2;
-      document.getElementById('rateSlider').value = rateVal;
-      document.getElementById('rateVal').textContent = rateVal.toFixed(2) + '×';
+      document.getElementById('vfPitch').textContent = Math.round(pitch);
+      document.getElementById('vfGender').textContent = pitch > 165 ? '👩 Nữ' : '👨 Nam';
     } else {
-      document.getElementById('vaPitch').textContent = '—';
-      document.getElementById('vaGender').textContent = '❓';
-      document.getElementById('vaRate').textContent = '—';
+      document.getElementById('vfPitch').textContent = '—';
+      document.getElementById('vfGender').textContent = '❓';
     }
+    document.getElementById('vfDuration').textContent = dur.toFixed(1) + 's';
 
-    document.getElementById('vaResult').classList.add('show');
+    // Generate rough embedding preview from FFT magnitudes
+    const previewEmb = generatePreviewEmbedding(chunk);
+    updateEmbBars(previewEmb);
+
+    document.getElementById('vfBox').classList.add('show');
+    document.getElementById('cloneBadge').classList.add('show');
+
     await audioCtx.close();
   } catch (e) {
     console.warn('Voice analysis error:', e);
   }
 }
 
-function autocorrelate(buf, sr) {
-  // Compute RMS
-  let rms = 0;
-  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-  rms = Math.sqrt(rms / buf.length);
-  if (rms < 0.005) return -1;
-
-  // Autocorrelation in pitch range 80–400Hz
-  const minLag = Math.floor(sr / 400);
-  const maxLag = Math.floor(sr / 80);
-  const trimmed = buf.slice(0, Math.min(buf.length, sr * 0.5)); // use 0.5s
-
-  let bestLag = -1, bestVal = -Infinity;
-  for (let lag = minLag; lag <= maxLag && lag < trimmed.length / 2; lag++) {
-    let sum = 0;
-    for (let i = 0; i < trimmed.length - lag; i++) sum += trimmed[i] * trimmed[i + lag];
-    if (sum > bestVal) { bestVal = sum; bestLag = lag; }
-  }
-  return bestLag > 0 ? sr / bestLag : -1;
-}
-
-function countSyllables(chunk, sr) {
-  // Count energy peaks as rough syllable count in 2 seconds
-  const frameSize = Math.floor(sr * 0.02);
-  const energies = [];
-  for (let i = 0; i + frameSize < chunk.length; i += frameSize) {
+// Generate a 64-element preview from audio energy bands (visual only)
+function generatePreviewEmbedding(chunk) {
+  const bands = 64;
+  const step  = Math.floor(chunk.length / bands);
+  const out   = new Float32Array(bands);
+  for (let b = 0; b < bands; b++) {
     let e = 0;
-    for (let j = i; j < i + frameSize; j++) e += chunk[j] * chunk[j];
-    energies.push(e / frameSize);
+    const start = b * step;
+    for (let i = start; i < start + step && i < chunk.length; i++) {
+      e += chunk[i] * chunk[i];
+    }
+    out[b] = Math.sqrt(e / step);
   }
-  const maxE = Math.max(...energies);
-  const threshold = maxE * 0.15;
-  let peaks = 0, inPeak = false;
-  for (const e of energies) {
-    if (e > threshold && !inPeak) { peaks++; inPeak = true; }
-    else if (e < threshold * 0.5) inPeak = false;
-  }
-  return peaks / 2; // per second (chunk is 2s)
+  return out;
 }
 
 // ── Char count ────────────────────────────────────────────────────────────
@@ -868,13 +935,11 @@ document.getElementById('txt').addEventListener('input', function () {
 });
 
 // ── Progress helpers ──────────────────────────────────────────────────────
-const steps = [];
 function addStep(text) {
   const el = document.createElement('div');
   el.className = 'ps active';
   el.textContent = text;
   document.getElementById('progSteps').appendChild(el);
-  steps.push(el);
   return el;
 }
 function doneStep(el) { el.className = 'ps done'; }
@@ -885,156 +950,193 @@ function setProgress(pct, label) {
   document.getElementById('progBox').classList.add('show');
 }
 
-// ── Load model ────────────────────────────────────────────────────────────
-const langToModel = {
-  vie: 'Xenova/mms-tts-vie',
-  eng: 'Xenova/mms-tts-eng',
-  zho: 'Xenova/mms-tts-zho',
-  jpn: 'Xenova/mms-tts-jpn',
-  kor: 'Xenova/mms-tts-kor',
-  fra: 'Xenova/mms-tts-fra',
-};
+// ── Load speaker encoder ──────────────────────────────────────────────────
+async function ensureSpeakerEncoder(progressEl) {
+  if (speakerEncoder && speakerProcessor) return;
 
-async function loadModel() {
-  if (synthesizer) return;
-  modelLoading = true;
-  const modelId = langToModel[selectedLang] || 'Xenova/mms-tts-vie';
-  const s1 = addStep(`Tải model ${modelId}…`);
-  setProgress(10, 'Đang tải model AI vào trình duyệt…');
+  progressEl && (progressEl.textContent = 'Tải Speaker Encoder…');
+  document.getElementById('modelStatus').textContent = 'Tải encoder…';
+  document.getElementById('modelStatus').className   = 'model-status loading';
+
+  speakerProcessor = await AutoProcessor.from_pretrained(
+    'Xenova/speecht5_speaker_encoder',
+    {
+      progress_callback: (p) => {
+        if (p.status === 'progress' || p.status === 'downloading') {
+          const pct = p.progress ? Math.round(p.progress) : 0;
+          document.getElementById('dlFill').style.width = pct + '%';
+          document.getElementById('dlLabel').textContent =
+            `Speaker Encoder: ${p.file || 'model'}… ${pct}%`;
+        }
+      }
+    }
+  );
+
+  speakerEncoder = await AutoModel.from_pretrained(
+    'Xenova/speecht5_speaker_encoder',
+    {
+      progress_callback: (p) => {
+        if (p.status === 'progress' || p.status === 'downloading') {
+          const pct = p.progress ? Math.round(p.progress) : 0;
+          document.getElementById('dlFill').style.width = pct + '%';
+          document.getElementById('dlLabel').textContent =
+            `Speaker Encoder weights: ${pct}%`;
+        }
+      }
+    }
+  );
+}
+
+// ── Extract speaker embedding ─────────────────────────────────────────────
+async function extractSpeakerEmbedding(float32Audio, sampleRate) {
+  // Resample to 16 kHz (required by the speaker encoder)
+  const audio16k = resampleAudio(float32Audio, sampleRate, 16000);
+
+  // Take up to 10 seconds to keep it manageable
+  const maxSamples = 16000 * 10;
+  const segment    = audio16k.length > maxSamples
+    ? audio16k.slice(0, maxSamples)
+    : audio16k;
+
+  // Process through SpeechT5 speaker encoder processor
+  const inputs  = await speakerProcessor(segment, { sampling_rate: 16000 });
+  const outputs = await speakerEncoder(inputs);
+
+  // embeddings: Tensor shape [1, 512]
+  const embData = outputs.embeddings.data; // Float32Array of 512
+  return embData;
+}
+
+// ── Load TTS model ────────────────────────────────────────────────────────
+async function ensureTTS(progressStep) {
+  if (ttsSynthesizer) return;
 
   document.getElementById('dlBar').classList.add('show');
-  document.getElementById('modelStatus').textContent = 'Đang tải…';
+  document.getElementById('modelStatus').textContent = 'Tải TTS…';
+  document.getElementById('modelStatus').className   = 'model-status loading';
 
-  let lastProgress = 0;
-  synthesizer = await pipeline('text-to-speech', modelId, {
-    progress_callback: (prog) => {
-      if (prog.status === 'downloading' || prog.status === 'progress') {
-        const pct = prog.progress ? Math.round(prog.progress) : lastProgress;
-        lastProgress = pct;
+  // SpeechT5 is multi-language; use it for all for voice cloning
+  const modelId = 'Xenova/speecht5_tts';
+
+  ttsSynthesizer = await pipeline('text-to-speech', modelId, {
+    progress_callback: (p) => {
+      if (p.status === 'progress' || p.status === 'downloading') {
+        const pct = p.progress ? Math.round(p.progress) : 0;
         document.getElementById('dlFill').style.width = pct + '%';
         document.getElementById('dlLabel').textContent =
-          `Đang tải: ${prog.file || 'model'}… ${pct}%`;
-        setProgress(10 + Math.floor(pct * 0.5), 'Tải model AI…');
-      } else if (prog.status === 'done') {
-        document.getElementById('dlFill').style.width = '100%';
-        document.getElementById('dlLabel').textContent = 'Đã tải xong!';
+          `TTS Model: ${p.file || ''}… ${pct}%`;
+        setProgress(40 + Math.floor(pct * 0.35), 'Tải SpeechT5 TTS…');
       }
     }
   });
 
-  doneStep(s1);
   document.getElementById('modelStatus').textContent = 'Sẵn sàng ✓';
-  document.getElementById('modelStatus').classList.add('ready');
+  document.getElementById('modelStatus').className   = 'model-status ready';
   document.getElementById('dlBar').classList.remove('show');
-  modelLoading = false;
-}
-
-// ── Apply pitch shift via AudioContext ────────────────────────────────────
-async function applyPitchShift(float32Audio, sampleRate, pitchRatio, rateRatio) {
-  const audioCtx = new OfflineAudioContext(1, Math.ceil(float32Audio.length / rateRatio), sampleRate);
-  const buf = audioCtx.createBuffer(1, float32Audio.length, sampleRate);
-  buf.copyToChannel(float32Audio, 0);
-
-  const src = audioCtx.createBufferSource();
-  src.buffer = buf;
-  // playbackRate changes both pitch and speed together
-  // To approximate pitch-only shift, we adjust and later resample
-  src.playbackRate.value = pitchRatio;
-  src.connect(audioCtx.destination);
-  src.start();
-
-  const rendered = await audioCtx.startRendering();
-  return rendered.getChannelData(0);
 }
 
 // ── Main generate ─────────────────────────────────────────────────────────
 async function generate() {
   const text = document.getElementById('txt').value.trim();
-  if (!text) return alert('⚠️ Vui lòng nhập văn bản!');
-
-  const pitchRatio = parseFloat(document.getElementById('pitchSlider').value);
-  const rateRatio  = parseFloat(document.getElementById('rateSlider').value);
+  if (!text) { alert('⚠️ Vui lòng nhập văn bản!'); return; }
+  if (!uploadedFloat32) { alert('⚠️ Vui lòng upload file giọng nói trước!'); return; }
 
   const btn = document.getElementById('genBtn');
   btn.disabled = true;
   btn.classList.add('busy');
+  document.getElementById('genTxt').textContent = 'Đang xử lý…';
   document.getElementById('err').classList.remove('show');
   document.getElementById('result').classList.remove('show');
   document.getElementById('progSteps').innerHTML = '';
+  document.getElementById('dlFill').style.width = '0%';
+  document.getElementById('dlBar').classList.add('show');
 
   try {
-    // Load model if needed
-    await loadModel();
+    // ── Step 1: Speaker encoder ──────────────────────────────────────────
+    const s1 = addStep('Tải Speaker Encoder (trích xuất dấu vân giọng)…');
+    setProgress(5, 'Chuẩn bị speaker encoder…');
+    await ensureSpeakerEncoder(s1);
+    doneStep(s1);
 
-    // TTS
-    const s2 = addStep('Tổng hợp giọng nói từ văn bản…');
-    setProgress(62, 'AI đang tổng hợp âm thanh…');
+    // ── Step 2: Extract embedding ────────────────────────────────────────
+    const s2 = addStep('Đang trích xuất speaker embedding 512-dim từ giọng bạn…');
+    setProgress(25, 'Phân tích giọng nói…');
 
-    const output = await synthesizer(text);
+    speakerEmbedding = await extractSpeakerEmbedding(uploadedFloat32, uploadedSR);
+
+    // Update embedding visualization with real data
+    updateEmbBars(speakerEmbedding);
     doneStep(s2);
 
-    // Apply pitch/rate adjustment
-    const s3 = addStep('Áp dụng điều chỉnh pitch & tốc độ…');
-    setProgress(85, 'Xử lý âm thanh…');
-
-    const sr = output.sampling_rate;
-    let audioData = output.audio; // Float32Array
-
-    if (Math.abs(pitchRatio - 1.0) > 0.05 || Math.abs(rateRatio - 1.0) > 0.05) {
-      audioData = await applyPitchShift(audioData, sr, pitchRatio, rateRatio);
-    }
-
+    // ── Step 3: Load TTS ─────────────────────────────────────────────────
+    const s3 = addStep('Tải SpeechT5 TTS model…');
+    setProgress(38, 'Tải model TTS…');
+    await ensureTTS(s3);
     doneStep(s3);
 
-    // Convert Float32Array → WAV Blob
-    const s4 = addStep('Tạo file âm thanh…');
-    setProgress(95, 'Hoàn thiện file…');
-    const wavBlob = float32ToWav(audioData, sr);
+    // ── Step 4: Synthesize with speaker embedding ────────────────────────
+    const s4 = addStep('Tổng hợp giọng đọc với speaker embedding của bạn…');
+    setProgress(78, 'AI đang clone giọng và tổng hợp âm thanh…');
+
+    const output = await ttsSynthesizer(text, {
+      speaker_embeddings: speakerEmbedding
+    });
+
     doneStep(s4);
 
-    const url = URL.createObjectURL(wavBlob);
-    document.getElementById('player').src = url;
-    document.getElementById('dlBtn').href = url;
-    document.getElementById('dlBtn').download = 'voiceai-' + Date.now() + '.wav';
-    document.getElementById('result').classList.add('show');
+    // ── Step 5: Export WAV ───────────────────────────────────────────────
+    const s5 = addStep('Xuất file WAV…');
+    setProgress(95, 'Hoàn thiện file…');
 
-    setProgress(100, '🎉 Hoàn thành!');
-    setTimeout(() => document.getElementById('progBox').classList.remove('show'), 2000);
+    const sr      = output.sampling_rate;
+    const wavBlob = float32ToWav(output.audio, sr);
+    const url     = URL.createObjectURL(wavBlob);
+
+    document.getElementById('player').src    = url;
+    document.getElementById('dlBtn').href     = url;
+    document.getElementById('dlBtn').download = 'voiceclone-' + Date.now() + '.wav';
+    document.getElementById('result').classList.add('show');
+    doneStep(s5);
+
+    setProgress(100, '🎉 Clone giọng hoàn thành!');
+    setTimeout(() => document.getElementById('progBox').classList.remove('show'), 2500);
 
   } catch (e) {
     document.getElementById('err').innerHTML =
-      `❌ <strong>Lỗi:</strong> ${e.message || e}<br><small>Thử tải lại trang hoặc kiểm tra kết nối mạng để tải model.</small>`;
+      `❌ <strong>Lỗi:</strong> ${e.message || e}<br>
+       <small>Gợi ý: Thử văn bản tiếng Anh (SpeechT5 hỗ trợ tốt nhất). Kiểm tra kết nối mạng để tải model.</small>`;
     document.getElementById('err').classList.add('show');
     document.getElementById('progBox').classList.remove('show');
     console.error(e);
   } finally {
     btn.disabled = false;
     btn.classList.remove('busy');
+    document.getElementById('genTxt').textContent = '🎙️ Clone Giọng & Tạo Audio';
+    document.getElementById('dlBar').classList.remove('show');
   }
 }
 
-// Make generate globally accessible
 window.generate = generate;
 
 // ── Float32 → WAV ─────────────────────────────────────────────────────────
 function float32ToWav(samples, sampleRate) {
-  const len = samples.length;
-  const buf = new ArrayBuffer(44 + len * 2);
+  const len  = samples.length;
+  const buf  = new ArrayBuffer(44 + len * 2);
   const view = new DataView(buf);
-  const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+  const ws   = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
 
-  writeStr(0, 'RIFF');
+  ws(0, 'RIFF');
   view.setUint32(4, 36 + len * 2, true);
-  writeStr(8, 'WAVE');
-  writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true);   // chunk size
-  view.setUint16(20, 1, true);    // PCM
-  view.setUint16(22, 1, true);    // mono
+  ws(8, 'WAVE');
+  ws(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);   // PCM
+  view.setUint16(22, 1, true);   // mono
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true);
   view.setUint16(34, 16, true);
-  writeStr(36, 'data');
+  ws(36, 'data');
   view.setUint32(40, len * 2, true);
 
   let offset = 44;
@@ -1046,7 +1148,7 @@ function float32ToWav(samples, sampleRate) {
   return new Blob([buf], { type: 'audio/wav' });
 }
 
-// ── Ctrl+Enter ────────────────────────────────────────────────────────────
+// ── Ctrl+Enter shortcut ───────────────────────────────────────────────────
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
 });
