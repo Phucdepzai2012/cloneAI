@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceClone — Nhân Bản Giọng Nói</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #c8f04a;
+    --accent2: #7b5cfa;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --danger: #ff4d6d;
+    --success: #4dffa6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    left: -20%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(123,92,250,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    right: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(ellipse, rgba(200,240,74,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,240,74,0.1);
+    border: 1px solid rgba(200,240,74,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .logo-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  h1 span {
+    color: var(--accent);
+    position: relative;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Steps */
+  .steps-grid {
+    display: grid;
+    gap: 16px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover { border-color: rgba(123,92,250,0.4); }
+
+  .card.active { border-color: var(--accent2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(123,92,250,0.15);
+    border: 1px solid rgba(123,92,250,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* API Key input */
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-wrap input,
+  .input-wrap textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+
+  .input-wrap input:focus,
+  .input-wrap textarea:focus {
+    border-color: var(--accent2);
+    background: rgba(123,92,250,0.05);
+  }
+
+  .input-wrap input::placeholder,
+  .input-wrap textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .input-wrap .eye-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .input-wrap .eye-btn:hover { color: var(--text); }
+
+  .api-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .api-hint a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .api-hint a:hover { text-decoration: underline; }
+
+  /* Drop zone */
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(200,240,74,0.04);
+  }
+
+  .dropzone.has-file {
+    border-color: var(--success);
+    background: rgba(77,255,166,0.04);
+  }
+
+  .dropzone input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dz-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .dz-text {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .dz-text strong {
+    color: var(--text);
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .file-info {
+    margin-top: 14px;
+    background: rgba(77,255,166,0.08);
+    border: 1px solid rgba(77,255,166,0.2);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--success);
+    display: none;
+  }
+
+  .file-info.show { display: flex; }
+
+  /* Waveform visual */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 40px;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .waveform.show { opacity: 1; }
+
+  .wave-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--success);
+    animation: waveBounce 1.2s ease-in-out infinite;
+  }
+
+  /* Textarea */
+  .text-area-wrap textarea {
+    min-height: 120px;
+    line-height: 1.7;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+  }
+
+  .char-count {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Voice name */
+  .voice-name-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .voice-name-row .input-wrap { flex: 1; }
+
+  /* Generate button */
+  .gen-btn {
+    width: 100%;
+    padding: 18px 32px;
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .gen-btn:hover {
+    background: #d9ff5a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,240,74,0.25);
+  }
+
+  .gen-btn:active { transform: translateY(0); }
+
+  .gen-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .gen-btn .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  .gen-btn.loading .spinner { display: block; }
+  .gen-btn.loading .btn-text { opacity: 0.7; }
+
+  /* Progress */
+  .progress-wrap {
+    margin-top: 16px;
+    display: none;
+  }
+
+  .progress-wrap.show { display: block; }
+
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  /* Result */
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--success);
+    border-radius: 20px;
+    padding: 28px;
+    margin-top: 16px;
+    display: none;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .result-card.show { display: block; }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .result-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Audio player */
+  .audio-player-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  audio {
+    width: 100%;
+    accent-color: var(--accent);
+    border-radius: 8px;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: rgba(77,255,166,0.1);
+    border: 1px solid rgba(77,255,166,0.25);
+    border-radius: 10px;
+    color: var(--success);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .download-btn:hover {
+    background: rgba(77,255,166,0.18);
+    transform: translateY(-1px);
+  }
+
+  /* Error toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #ff4d6d;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mode toggle */
+  .mode-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.active {
+    background: rgba(123,92,250,0.15);
+    border-color: var(--accent2);
+    color: var(--text);
+  }
+
+  /* History */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .history-item:hover {
+    border-color: var(--accent2);
+    background: rgba(123,92,250,0.06);
+  }
+
+  .history-item .hi-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .history-item .hi-voice {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(123,92,250,0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .history-item .hi-play {
+    color: var(--accent);
+    font-size: 16px;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes waveBounce {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+
+  .notice {
+    background: rgba(123,92,250,0.08);
+    border: 1px solid rgba(123,92,250,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .notice strong { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-badge">
+      <span class="dot"></span>
+      AI Voice Clone
+    </div>
+    <h1>Nhân Bản<br><span>Giọng Nói</span> Của Bạn</h1>
+    <p class="subtitle">Upload file giọng mình → Nhập văn bản → AI tạo giọng đọc y hệt bạn</p>
+  </header>
+
+  <div class="steps-grid">
+
+    <!-- Step 1: API Key -->
+    <div class="card" id="card1">
+      <div class="card-header">
+        <div class="step-num">01</div>
+        <div>
+          <div class="card-title">ElevenLabs API Key</div>
+          <div class="card-desc">Cần key để dùng AI nhân bản giọng nói</div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Miễn phí:</strong> Đăng ký tại <a href="https://elevenlabs.io" target="_blank" style="color:var(--accent)">elevenlabs.io</a> để lấy API key. Gói free cho phép clone 1 giọng & ~10,000 ký tự/tháng.
+      </div>
+
+      <div class="input-wrap">
+        <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+        <button class="eye-btn" onclick="toggleApiKey()">👁</button>
+      </div>
+      <div class="api-hint">
+        🔑 Lấy key tại <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">elevenlabs.io → Settings → API Keys</a>
+      </div>
+    </div>
+
+    <!-- Step 2: Upload voice -->
+    <div class="card" id="card2">
+      <div class="card-header">
+        <div class="step-num">02</div>
+        <div>
+          <div class="card-title">Upload Giọng Của Bạn</div>
+          <div class="card-desc">MP3 hoặc MP4 · Tối thiểu 30 giây · Càng rõ càng tốt</div>
+        </div>
+      </div>
+
+      <div class="voice-name-row" style="margin-bottom:14px;">
+        <div class="input-wrap">
+          <input type="text" id="voiceName" placeholder="Đặt tên giọng nói (vd: Giọng Minh)" />
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="voiceFile" accept="audio/*,video/mp4" />
+        <span class="dz-icon">🎙️</span>
+        <div class="dz-text">
+          <strong>Kéo thả file vào đây</strong>
+          Hoặc click để chọn · MP3, MP4, WAV, M4A
+        </div>
+      </div>
+
+      <div class="file-info" id="fileInfo">
+        ✅ <span id="fileName">—</span>
+      </div>
+
+      <div class="waveform" id="waveform">
+        <!-- wave bars injected by JS -->
+      </div>
+    </div>
+
+    <!-- Step 3: Enter text -->
+    <div class="card" id="card3">
+      <div class="card-header">
+        <div class="step-num">03</div>
+        <div>
+          <div class="card-title">Nhập Văn Bản</div>
+          <div class="card-desc">AI sẽ đọc đoạn văn này bằng giọng của bạn</div>
+        </div>
+      </div>
+
+      <div class="text-area-wrap">
+        <div class="input-wrap">
+          <textarea id="textInput" placeholder="Nhập văn bản cần đọc ở đây...&#10;&#10;Ví dụ: Xin chào, đây là giọng nói được nhân bản bởi AI. Công nghệ này có thể tạo ra giọng đọc giống hệt giọng thật của bạn." maxlength="2500"></textarea>
+        </div>
+        <div class="char-count"><span id="charCount">0</span> / 2500</div>
+      </div>
+    </div>
+
+    <!-- Step 4: Generate -->
+    <div class="card" id="card4">
+      <div class="card-header">
+        <div class="step-num">04</div>
+        <div>
+          <div class="card-title">Tạo Giọng Đọc</div>
+          <div class="card-desc">AI sẽ clone giọng & tổng hợp âm thanh</div>
+        </div>
+      </div>
+
+      <button class="gen-btn" id="genBtn" onclick="generate()">
+        <div class="spinner"></div>
+        <span class="btn-text">✨ Tạo Giọng Đọc</span>
+      </button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-label">
+          <span id="progressLabel">Đang xử lý…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <div class="result-title">🎉 Hoàn thành!</div>
+      </div>
+      <div class="audio-player-wrap">
+        <audio id="audioPlayer" controls></audio>
+        <br>
+        <a class="download-btn" id="downloadBtn">⬇ Tải về file MP3</a>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="card" id="historyCard" style="display:none">
+      <div class="card-header">
+        <div class="step-num">📋</div>
+        <div>
+          <div class="card-title">Lịch Sử Tạo</div>
+          <div class="card-desc">Các file đã tạo trong phiên này</div>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── State ──────────────────────────────────────────────
+  let clonedVoiceId = null;
+  let audioBlob = null;
+  let history = [];
+
+  // ── Waveform ───────────────────────────────────────────
+  const wf = document.getElementById('waveform');
+  for (let i = 0; i < 32; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'wave-bar';
+    const h = 8 + Math.random() * 32;
+    bar.style.height = h + 'px';
+    bar.style.animationDelay = (i * 0.04) + 's';
+    bar.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+    wf.appendChild(bar);
+  }
+
+  // ── File drop ──────────────────────────────────────────
+  const dz = document.getElementById('dropzone');
+  const fi = document.getElementById('voiceFile');
+
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  fi.addEventListener('change', () => {
+    if (fi.files[0]) handleFile(fi.files[0]);
+  });
+
+  function handleFile(file) {
+    document.getElementById('fileName').textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+    document.getElementById('fileInfo').classList.add('show');
+    dz.classList.add('has-file');
+    document.getElementById('waveform').classList.add('show');
+    clonedVoiceId = null; // reset voice id when new file
+  }
+
+  // ── Char count ─────────────────────────────────────────
+  document.getElementById('textInput').addEventListener('input', function () {
+    document.getElementById('charCount').textContent = this.value.length;
+  });
+
+  // ── Toggle API key visibility ──────────────────────────
+  function toggleApiKey() {
+    const inp = document.getElementById('apiKey');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  // ── Toast ──────────────────────────────────────────────
+  function showToast(msg, dur = 3500) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), dur);
+  }
+
+  // ── Progress ───────────────────────────────────────────
+  function setProgress(pct, label) {
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressLabel').textContent = label;
+    document.getElementById('progressWrap').classList.add('show');
+  }
+
+  function hideProgress() {
+    document.getElementById('progressWrap').classList.remove('show');
+  }
+
+  // ── Generate ───────────────────────────────────────────
+  async function generate() {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    const text   = document.getElementById('textInput').value.trim();
+    const vName  = document.getElementById('voiceName').value.trim() || 'My Cloned Voice';
+    const file   = fi.files[0];
+
+    if (!apiKey)  return showToast('⚠️ Nhập API Key trước nhé!');
+    if (!file)    return showToast('⚠️ Chọn file giọng nói của bạn!');
+    if (!text)    return showToast('⚠️ Nhập văn bản cần đọc!');
+
+    const btn = document.getElementById('genBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    document.getElementById('resultCard').classList.remove('show');
+
+    try {
+      // Step 1: Clone voice (add voice)
+      if (!clonedVoiceId) {
+        setProgress(15, '🎤 Đang upload giọng nói…');
+
+        const formData = new FormData();
+        formData.append('name', vName);
+        formData.append('files', file);
+        formData.append('description', 'Cloned via VoiceClone App');
+
+        const cloneRes = await fetch('https://api.elevenlabs.io/v1/voices/add', {
+          method: 'POST',
+          headers: { 'xi-api-key': apiKey },
+          body: formData
+        });
+
+        if (!cloneRes.ok) {
+          const err = await cloneRes.json().catch(() => ({}));
+          throw new Error(err.detail?.message || err.detail || 'Lỗi clone giọng: ' + cloneRes.status);
+        }
+
+        const cloneData = await cloneRes.json();
+        clonedVoiceId = cloneData.voice_id;
+        setProgress(50, '✅ Clone giọng thành công! Đang tổng hợp âm thanh…');
+      } else {
+        setProgress(50, '🔁 Dùng lại giọng đã clone. Đang tổng hợp âm thanh…');
+      }
+
+      // Step 2: Text-to-speech
+      setProgress(65, '🔊 AI đang tổng hợp giọng đọc…');
+
+      const ttsRes = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${clonedVoiceId}`, {
+        method: 'POST',
+        headers: {
+          'xi-api-key': apiKey,
+          'Content-Type': 'application/json',
+          'Accept': 'audio/mpeg'
+        },
+        body: JSON.stringify({
+          text: text,
+          model_id: 'eleven_multilingual_v2',
+          voice_settings: {
+            stability: 0.5,
+            similarity_boost: 0.85,
+            style: 0.2,
+            use_speaker_boost: true
+          }
+        })
+      });
+
+      if (!ttsRes.ok) {
+        const err = await ttsRes.json().catch(() => ({}));
+        throw new Error(err.detail?.message || err.detail || 'Lỗi tổng hợp âm thanh: ' + ttsRes.status);
+      }
+
+      setProgress(90, '📦 Đang chuẩn bị file âm thanh…');
+
+      audioBlob = await ttsRes.blob();
+      const url = URL.createObjectURL(audioBlob);
+
+      const player = document.getElementById('audioPlayer');
+      player.src = url;
+
+      const dlBtn = document.getElementById('downloadBtn');
+      dlBtn.href = url;
+      dlBtn.download = 'voice-clone-' + Date.now() + '.mp3';
+      dlBtn.onclick = null;
+
+      setProgress(100, '🎉 Hoàn thành!');
+      document.getElementById('resultCard').classList.add('show');
+
+      // Add to history
+      addHistory(text, vName, url);
+
+      setTimeout(hideProgress, 1500);
+
+    } catch (e) {
+      hideProgress();
+      showToast('❌ ' + (e.message || 'Có lỗi xảy ra. Thử lại nhé!'), 5000);
+      console.error(e);
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  // ── History ────────────────────────────────────────────
+  function addHistory(text, voiceName, url) {
+    const item = { text: text.slice(0, 80) + (text.length > 80 ? '…' : ''), voiceName, url };
+    history.unshift(item);
+
+    document.getElementById('historyCard').style.display = 'block';
+    const list = document.getElementById('historyList');
+    list.innerHTML = '';
+
+    history.slice(0, 5).forEach((h, i) => {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      div.innerHTML = `
+        <span class="hi-play">▶</span>
+        <span class="hi-text">${h.text}</span>
+        <span class="hi-voice">${h.voiceName}</span>
+      `;
+      div.onclick = () => {
+        document.getElementById('audioPlayer').src = h.url;
+        document.getElementById('resultCard').classList.add('show');
+        document.getElementById('audioPlayer').play();
+      };
+      list.appendChild(div);
+    });
+  }
+
+  // ── Enter to submit ────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
+  });
+</script>
+</body>
+</html>
